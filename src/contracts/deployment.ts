@@ -1,22 +1,12 @@
 import { Networks } from "@stellar/stellar-sdk";
-import type { CaatingaArtifacts } from "@caatinga/core/browser";
-import artifactsJson from "../../caatinga.artifacts.json";
 
-export function resolveDeployment(
-  env: NodeJS.ProcessEnv,
-  artifacts: CaatingaArtifacts = artifactsJson as CaatingaArtifacts,
-) {
+export function resolveDeployment(env: NodeJS.ProcessEnv) {
   const configured =
     env.NEXT_PUBLIC_CAATINGA_NETWORK || env.NEXT_PUBLIC_STELLAR_NETWORK || "testnet";
   const network = configured === "public" ? "mainnet" : configured;
   if (network !== "testnet" && network !== "mainnet")
     throw new Error("Unsupported Stellar network: " + network);
-  const contracts = Object.fromEntries(
-    Object.entries(artifacts.networks?.[network]?.contracts ?? {}).map(([name, record]) => [
-      name,
-      record.contractId,
-    ]),
-  );
+  const contracts: Record<string, string> = {};
   for (const name of [
     "collateral-vault",
     "lending-pool",
@@ -24,8 +14,8 @@ export function resolveDeployment(
     "liquidation-engine",
     "deployment-factory",
   ]) {
-    const override = env[name.toUpperCase().replaceAll("-", "_") + "_ID"]?.trim();
-    if (override) contracts[name] = override;
+    const address = env[name.toUpperCase().replaceAll("-", "_") + "_ID"]?.trim();
+    if (address) contracts[name] = address;
   }
   const rpcUrl =
     env.STELLAR_RPC_URL ||

@@ -6,34 +6,20 @@ import { protocol } from "../src/lib/stellar/server/protocol";
 
 const id = StrKey.encodeContract(Buffer.alloc(32, 7));
 
-test("Caatinga deployment records are picked up without UI changes", () => {
-  const artifacts = {
-    version: 2,
-    project: "test",
-    networks: {
-      testnet: { contracts: { "lending-pool": { contractId: id } }, dependencyGraph: {} },
-    },
-  };
-  const resolved = resolveDeployment({}, artifacts as never);
+test("contract addresses come only from environment settings", () => {
+  const resolved = resolveDeployment({ LENDING_POOL_ID: id });
   assert.equal(resolved.contracts["lending-pool"], id);
+  assert.deepEqual(resolveDeployment({}).contracts, {});
   for (const value of [undefined, "", "   "]) {
     assert.equal(
-      resolveDeployment({ LENDING_POOL_ID: value }, artifacts as never).contracts["lending-pool"],
-      id,
+      resolveDeployment({ LENDING_POOL_ID: value }).contracts["lending-pool"],
+      undefined,
     );
   }
-  const override = StrKey.encodeContract(Buffer.alloc(32, 8));
-  assert.equal(
-    resolveDeployment({ LENDING_POOL_ID: ` ${override} ` }, artifacts as never).contracts[
-      "lending-pool"
-    ],
-    override,
-  );
+  assert.equal(resolveDeployment({ LENDING_POOL_ID: ` ${id} ` }).contracts["lending-pool"], id);
   assert.equal(resolved.networkPassphrase, Networks.TESTNET);
   assert.equal(
-    resolveDeployment({ NEXT_PUBLIC_CAATINGA_NETWORK: "mainnet" }, artifacts as never).contracts[
-      "lending-pool"
-    ],
+    resolveDeployment({ NEXT_PUBLIC_CAATINGA_NETWORK: "mainnet" }).contracts["lending-pool"],
     undefined,
   );
   assert.equal(
