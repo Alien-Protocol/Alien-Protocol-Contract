@@ -7,7 +7,7 @@ that could be exploited. Public reports can expose users before a fix is
 available.
 
 Report the vulnerability privately using GitHub's
-[private vulnerability reporting form](https://github.com/Alien-Protocol/Alien-Protocol/security/advisories/new).
+[private vulnerability reporting form](https://github.com/Alien-Protocol/Alien_Protocol/security/advisories/new).
 If that form is unavailable, contact the maintainers through the
 [repository owner's GitHub profile](https://github.com/Alien-Protocol) and ask
 for a private security contact. Do not include exploit details in a public

@@ -12,11 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alien-Protocol/Alien-Protocol-Contract/commits/main">
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Alien-Protocol/Alien-Protocol-Contract?branch=main&style=for-the-badge" />
+  <a href="https://github.com/Alien-Protocol/Alien_Protocol/commits/main">
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Alien-Protocol/Alien_Protocol?branch=main&style=for-the-badge" />
   </a>
-  <a href="https://github.com/Alien-Protocol/Alien-Protocol-Contract/issues">
-    <img alt="Open issues" src="https://img.shields.io/github/issues/Alien-Protocol/Alien-Protocol-Contract?style=for-the-badge" />
+  <a href="https://github.com/Alien-Protocol/Alien_Protocol/issues">
+    <img alt="Open issues" src="https://img.shields.io/github/issues/Alien-Protocol/Alien_Protocol?style=for-the-badge" />
   </a>
   <a href="LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge" />
@@ -164,8 +164,8 @@ No testnet deployment was performed as part of this migration, and no previous d
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Alien-Protocol/Alien-Protocol-Contract.git
-cd Alien-Protocol-Contract
+git clone https://github.com/Alien-Protocol/Alien_Protocol.git
+cd Alien_Protocol
 npm ci
 rustup target add wasm32v1-none
 stellar --version
@@ -261,7 +261,7 @@ The [fuzz targets](fuzz/fuzz_targets) are preserved in a separate workspace for 
 ## 📁 Repository structure
 
 ```text
-Alien-Protocol-Contract/
+Alien_Protocol/
 ├── contracts/
 │   ├── deployment-factory/   # Atomic deployment helper
 │   ├── collateral-vault/     # Collateral custody and positions
@@ -291,7 +291,7 @@ The original local `Alien-Protocol/` folder remains a Git-ignored migration back
 
 Contributions of all sizes are welcome. Run the quality checks above before opening a pull request, and describe the contract behavior changed and tests performed.
 
-A good first step is to browse the [open issues](https://github.com/Alien-Protocol/Alien-Protocol-Contract/issues). For larger features or protocol changes, open an issue before implementation so the approach can be discussed with the maintainers.
+A good first step is to browse the [open issues](https://github.com/Alien-Protocol/Alien_Protocol/issues). For larger features or protocol changes, open an issue before implementation so the approach can be discussed with the maintainers.
 
 ## 🔐 Security
 

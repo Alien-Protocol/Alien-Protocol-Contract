@@ -1,5 +1,5 @@
 {
-  "project": "Alien-Protocol-Contract",
+  "project": "Alien_Protocol",
   "networks": {
     "testnet": {
       "contracts": {},

@@ -1,7 +1,7 @@
 import { defineConfig } from "@caatinga/core";
 
 export default defineConfig({
-  project: "Alien-Protocol-Contract",
+  project: "Alien_Protocol",
   defaultNetwork: "testnet",
   buildRoot: ".",
   contracts: {
