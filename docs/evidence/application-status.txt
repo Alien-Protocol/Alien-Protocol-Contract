@@ -1,0 +1,10 @@
+✔ Project: Alien_Protocol
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT            CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ──────────────────  ───────────  ─────────  ────────  ────────  ──────────────────────────────────────────────
+ℹ deployment-factory  CBIZZ…INHU   641a4af2   ✓         fresh     —
+ℹ oracle-adapter      CBTU7…YWMS   31a24f4b   ✓         fresh     —
+ℹ collateral-vault    CC4JK…GBT5   bca0b33c   ✓         fresh     oracle-adapter
+ℹ lending-pool        CAIGC…4R35   8dd3cfde   ✓         fresh     oracle-adapter, collateral-vault
+ℹ liquidation-engine  CAROB…SAZG   cd8783fd   ✓         fresh     oracle-adapter, collateral-vault, lending-pool

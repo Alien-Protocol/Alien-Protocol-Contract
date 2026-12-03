@@ -2,6 +2,7 @@ import {VaultError, CollateralAsset, Position, PauseFlag, AssetConfig, ContractE
 import {Result, Spec, AssembledTransaction, Client as ContractClient, ClientOptions as ContractClientOptions, MethodOptions, ExternalExecutableRef} from '@stellar/stellar-sdk/contract';
 import {Address, xdr} from '@stellar/stellar-sdk';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export interface Client {
   deposit({ user, asset, amount }: { user: string | Address; asset: string | Address; amount: bigint }, options?: MethodOptions): Promise<AssembledTransaction<void>>;
   migrate({ target_storage_schema_version }: { target_storage_schema_version: number }, options?: MethodOptions): Promise<AssembledTransaction<Result<[], VaultError>>>;
@@ -54,6 +55,7 @@ export interface Client {
   get_storage_schema_version(options?: MethodOptions): Promise<AssembledTransaction<number>>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export class Client extends ContractClient {
   constructor(public readonly options: ContractClientOptions) {
     super(

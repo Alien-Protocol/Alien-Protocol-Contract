@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-12-03T17:52:54.557Z",
+  "network": "testnet",
+  "admin": "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK",
+  "procedure": "fresh artifacts → deploy --no-wire --no-generate → wire → smoke → generate → status → verify WASM hashes",
+  "smokeChecks": 15,
+  "lifecycle": {
+    "quoteAsset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "collateralAsset": "CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC",
+    "supplied": "1",
+    "collateralDeposited": "100",
+    "borrowed": "1",
+    "collateralPrice": "0.06",
+    "priceSource": "admin-published illustrative Testnet price",
+    "debtAfterBorrow": "10000000",
+    "finalDebt": "0",
+    "finalCollateral": "0",
+    "finalSupply": "0"
+  }
+}

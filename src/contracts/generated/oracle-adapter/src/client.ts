@@ -2,6 +2,7 @@ import {PriceData, OracleError, RedStoneFeed, Sep40Asset, SourceConfig, PriceSou
 import {Result, Spec, AssembledTransaction, Client as ContractClient, ClientOptions as ContractClientOptions, MethodOptions, ExternalExecutableRef} from '@stellar/stellar-sdk/contract';
 import {Address, xdr} from '@stellar/stellar-sdk';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export interface Client {
   get_admin(options?: MethodOptions): Promise<AssembledTransaction<string | null>>;
   get_price({ asset }: { asset: string | Address }, options?: MethodOptions): Promise<AssembledTransaction<PriceData | null>>;
@@ -43,6 +44,7 @@ export interface Client {
   remove_authorized_feeder({ feeder }: { feeder: string | Address }, options?: MethodOptions): Promise<AssembledTransaction<void>>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export class Client extends ContractClient {
   constructor(public readonly options: ContractClientOptions) {
     super(

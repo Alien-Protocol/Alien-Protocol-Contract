@@ -2,6 +2,7 @@ import {EngineError, LiquidationResult, ContractEvent} from './types.js';
 import {Result, Spec, AssembledTransaction, Client as ContractClient, ClientOptions as ContractClientOptions, MethodOptions, ExternalExecutableRef} from '@stellar/stellar-sdk/contract';
 import {Address, xdr} from '@stellar/stellar-sdk';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export interface Client {
   get_pool(options?: MethodOptions): Promise<AssembledTransaction<string | null>>;
   set_pool({ pool }: { pool: string | Address }, options?: MethodOptions): Promise<AssembledTransaction<Result<[], EngineError>>>;
@@ -18,6 +19,7 @@ export interface Client {
   calculate_partial_repayment({ user }: { user: string | Address }, options?: MethodOptions): Promise<AssembledTransaction<bigint>>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export class Client extends ContractClient {
   constructor(public readonly options: ContractClientOptions) {
     super(

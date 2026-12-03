@@ -61,7 +61,7 @@ resuming deposits, borrowing, or liquidation. Provider and token contracts are
 external dependencies and can change behavior independently, so monitor their
 precision, availability, issuer policy, and freshness assumptions.
 
-Run `make check` locally. For settlement against compiled release artifacts, run `make test-wasm`.
+Run `npm test`, `npm run contracts:fmt`, and `npm run contracts:lint` locally. For settlement against compiled release artifacts, run `npm run contracts:test:wasm`.
 
 ## Vault upgrades and index migration
 

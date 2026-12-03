@@ -66,6 +66,8 @@ try {
     mkdirSync(join(output, "src"), { recursive: true });
     rmSync(join(output, "src"), { recursive: true, force: true });
     cpSync(join(temporary, name, "src"), join(output, "src"), { recursive: true });
+    // Local WASM generation cannot attest to an on-chain deployment.
+    rmSync(join(output, ".caatinga-bindings.json"), { force: true });
     writeFileSync(join(output, "index.ts"), 'export * from "./src/index.js";\n');
   }
 } finally {

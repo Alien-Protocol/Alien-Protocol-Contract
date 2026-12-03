@@ -1,0 +1,200 @@
+GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK
+2026-12-03T17:49:37.094936Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] deployment-factory
+ℹ   Contract ID: CDRJ7VINVHBZ7MWF2XJRTRA3Y5ZFMAU34VAUYMLRBTF2JZ4TDXP3PE4Q
+ℹ [deployed] oracle-adapter
+ℹ   Contract ID: CAZHAQ6YNL5ZIWU2D2NS46ULW2NVZCRWRSJVHVCSFPGO22FYYQIGRJMK
+ℹ [deployed] collateral-vault
+ℹ   Contract ID: CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3
+ℹ [deployed] lending-pool
+ℹ   Contract ID: CCLZ6EHRFIDZLKMMB7I6KD42WMUYTRZ6JKEMCK2BGTGTQVY3FMVBSF4S
+ℹ [deployed] liquidation-engine
+ℹ   Contract ID: CC3BRX5V5JJI3ZBLGHBOLVZ7L4MIPE7Y2T3F6WGFSMWTO4QWLHJF46MX
+ℹ Artifacts updated: caatinga.artifacts.json
+
+✔ Frontend env written: /tmp/alien-testnet-rehearsal-eQu0aI/.env.local
+
+ℹ Bindings generation skipped (--no-generate).
+ℹ Next:
+ℹ   npx ctg generate deployment-factory --network testnet
+ℹ   npx ctg generate oracle-adapter --network testnet
+ℹ   npx ctg generate collateral-vault --network testnet
+ℹ   npx ctg generate lending-pool --network testnet
+ℹ   npx ctg generate liquidation-engine --network testnet
+ℹ   npm run dev
+
+ℹ Network: testnet (flag)
+✔ Wire complete
+ℹ   oracle-adapter.initialize
+ℹ   collateral-vault.initialize
+ℹ   lending-pool.initialize
+ℹ   liquidation-engine.initialize
+
+ℹ Network: testnet (flag)
+✔ oracle-adapter.get_admin
+✔ collateral-vault.get_admin
+✔ lending-pool.get_admin
+✔ liquidation-engine.get_admin
+✔ collateral-vault.get_lending_pool
+✔ collateral-vault.get_oracle
+✔ collateral-vault.get_liquidation_engine
+✔ lending-pool.get_vault
+✔ lending-pool.get_oracle
+✔ liquidation-engine.get_vault
+✔ liquidation-engine.get_pool
+✔ liquidation-engine.get_oracle
+✔ lending-pool.get_borrow_asset
+✔ lending-pool.get_interest_rate_bps
+✔ oracle-adapter.get_staleness_threshold
+✔ Smoke passed (15 reads)
+
+ℹ Network: testnet (flag)
+ℹ Current bindings:
+ℹ   [missing] deployment-factory — no generated bindings found
+ℹ   [missing] oracle-adapter — no generated bindings found
+ℹ   [missing] collateral-vault — no generated bindings found
+ℹ   [missing] lending-pool — no generated bindings found
+ℹ   [missing] liquidation-engine — no generated bindings found
+
+✔ Client generated
+
+
+ℹ Contract: deployment-factory
+ℹ Output: /tmp/alien-testnet-rehearsal-eQu0aI/src/contracts/generated/deployment-factory
+ℹ Import path: ./src/contracts/generated/deployment-factory
+
+ℹ Contract: oracle-adapter
+ℹ Output: /tmp/alien-testnet-rehearsal-eQu0aI/src/contracts/generated/oracle-adapter
+ℹ Import path: ./src/contracts/generated/oracle-adapter
+
+ℹ Contract: collateral-vault
+ℹ Output: /tmp/alien-testnet-rehearsal-eQu0aI/src/contracts/generated/collateral-vault
+ℹ Import path: ./src/contracts/generated/collateral-vault
+
+ℹ Contract: lending-pool
+ℹ Output: /tmp/alien-testnet-rehearsal-eQu0aI/src/contracts/generated/lending-pool
+ℹ Import path: ./src/contracts/generated/lending-pool
+
+ℹ Contract: liquidation-engine
+ℹ Output: /tmp/alien-testnet-rehearsal-eQu0aI/src/contracts/generated/liquidation-engine
+ℹ Import path: ./src/contracts/generated/liquidation-engine
+
+ℹ Next: import bindings from the import path above, then run npm run dev
+Warning: @stellar/stellar-sdk 17.0.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.0.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.0.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.0.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.0.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Project: Alien_Protocol
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT            CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ──────────────────  ───────────  ─────────  ────────  ────────  ──────────────────────────────────────────────
+ℹ deployment-factory  CDRJ7…PE4Q   641a4af2   ✓         fresh     —
+ℹ oracle-adapter      CAZHA…RJMK   1933cc1c   ✓         fresh     —
+ℹ collateral-vault    CBGOW…K4T3   bca0b33c   ✓         fresh     oracle-adapter
+ℹ lending-pool        CCLZ6…SF4S   8dd3cfde   ✓         fresh     oracle-adapter, collateral-vault
+ℹ liquidation-engine  CC3BR…46MX   cd8783fd   ✓         fresh     oracle-adapter, collateral-vault, lending-pool
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: collateral-vault
+ℹ Method: add_supported_asset
+
+ℹ null
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: oracle-adapter
+ℹ Method: set_price
+
+ℹ 2026-12-03T17:51:45.804168Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+2026-12-03T17:51:46.577347Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Simulating transaction…
+2026-12-03T17:51:48.133724Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Signing transaction: fd3e9447654489f1ccb8d07a3bb0fb4e52464949409d485fc647073c70b1383a
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/fd3e9447654489f1ccb8d07a3bb0fb4e52464949409d485fc647073c70b1383a
+📅 CAZHAQ6YNL5ZIWU2D2NS46ULW2NVZCRWRSJVHVCSFPGO22FYYQIGRJMK - Success - Event: PriceUpdated (price_updated), asset: "CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC", price: "600000", timestamp: 1796320275
+
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: lending-pool
+ℹ Method: supply
+
+ℹ null
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: collateral-vault
+ℹ Method: deposit
+
+ℹ 2026-12-03T17:52:05.765056Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+2026-12-03T17:52:06.583685Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Simulating transaction…
+2026-12-03T17:52:09.017254Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Signing transaction: f4e1f9d1e633d0de0989ee9a7ab59debe9726a8cd7e749b0ac44f7f6607c9fdd
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/f4e1f9d1e633d0de0989ee9a7ab59debe9726a8cd7e749b0ac44f7f6607c9fdd
+📅 CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC - Success - Event: [{"symbol":"transfer"},{"address":"GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"},{"address":"CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3"},{"string":"CETES:GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"}] = {"i128":"1000000000"}
+📅 CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3 - Success - Event: Deposited (deposited), user: "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK", asset: "CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC", amount: "1000000000"
+
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: lending-pool
+ℹ Method: borrow
+
+ℹ null
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: lending-pool
+ℹ Method: repay
+
+ℹ null
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: collateral-vault
+ℹ Method: withdraw
+
+ℹ 2026-12-03T17:52:31.322692Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+2026-12-03T17:52:32.448318Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Simulating transaction…
+2026-12-03T17:52:34.211473Z  WARN soroban_cli::config::locator: the .stellar and .soroban config directories exist at path "/home/ryzen/.config", using the .stellar
+ℹ️  Signing transaction: a9bb59c3c2af7634ca508d9401f5575b82d66dc1fd7c70d31ed338465f24f758
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a9bb59c3c2af7634ca508d9401f5575b82d66dc1fd7c70d31ed338465f24f758
+📅 CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC - Success - Event: [{"symbol":"transfer"},{"address":"CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3"},{"address":"GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"},{"string":"CETES:GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"}] = {"i128":"1000000000"}
+📅 CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3 - Success - Event: Withdrawn (withdrawn), user: "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK", asset: "CC72F57YTPX76HAA64JQOEGHQAPSADQWSY5DWVBR66JINPFDLNCQYHIC", amount: "1000000000"
+
+
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: lending-pool
+ℹ Method: withdraw_liquidity
+
+ℹ null

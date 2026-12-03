@@ -27,9 +27,14 @@
     "db:migrate": "node scripts/db.mjs --migrate",
     "db:check": "node scripts/db.mjs",
     "oracle:check": "node scripts/oracle-check.mjs",
-    "test:frontend": "bun test tests",
+    "test:frontend": "bun --no-env-file test tests",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"scripts/*.{ts,mjs}\" \"tests/*.{ts,js,mjs}\" \"*.ts\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"scripts/*.{ts,mjs}\" \"tests/*.{ts,js,mjs}\" \"*.ts\""
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"scripts/*.{ts,mjs}\" \"tests/*.{ts,js,mjs}\" \"*.ts\"",
+    "caatinga:wire": "ctg wire --network testnet --source ${CAATINGA_SOURCE:-admin}",
+    "caatinga:smoke": "ctg smoke --network testnet --source ${CAATINGA_SOURCE:-admin}",
+    "caatinga:rehearse": "npm run contracts:build && node scripts/rehearse-testnet.mjs",
+    "test:config": "bun --no-env-file test tests/caatinga-config.test.ts",
+    "caatinga:sync-env": "ctg sync-env --network testnet"
   },
   "dependencies": {
     "@caatinga/client": "^3.14.1",

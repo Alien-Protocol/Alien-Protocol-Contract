@@ -1,6 +1,7 @@
 import {Spec, AssembledTransaction, Client as ContractClient, ClientOptions as ContractClientOptions, MethodOptions, ExternalExecutableRef} from '@stellar/stellar-sdk/contract';
 import {Address, xdr} from '@stellar/stellar-sdk';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export interface Client {
   /**
    * The address is derived from the signing admin and salt. Each V1
@@ -9,6 +10,7 @@ export interface Client {
   deploy({ admin, salt, wasm_hash, config }: { admin: string | Address; salt: Uint8Array; wasm_hash: Uint8Array; config: Array<any> }, options?: MethodOptions): Promise<AssembledTransaction<string>>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- intentional: Client is both the typed interface and the ContractClient subclass that dispatches its methods via Proxy.
 export class Client extends ContractClient {
   constructor(public readonly options: ContractClientOptions) {
     super(

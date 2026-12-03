@@ -133,7 +133,7 @@ npm run contracts:status
 | Migration boundaries and initialization requirements | [Migration guide](docs/migration.md) |
 | Authorization boundary for collateral seizure | [Vault authorization tests](contracts/collateral-vault/src/tests/test_liquidation.rs) |
 
-No testnet deployment was performed as part of this migration, and no previous deployment addresses were imported. An empty artifacts file means this project has no deployment recorded.
+The application deployment is recorded in the root artifacts. See the [clean deployment guide](docs/deployment.md), [friction log](docs/friction-log.md), and [submission checklist](docs/submission.md) for wiring, verification, and separate fresh-deployment evidence.
 
 ## ✨ Current capabilities
 
@@ -185,17 +185,20 @@ npm run contracts:test:wasm
 Use your funded Stellar CLI identity in place of `admin`:
 
 ```bash
-STELLAR_RPC_URL=https://soroban-testnet.stellar.org \
-STELLAR_NETWORK_PASSPHRASE='Test SDF Network ; September 2015' \
-CAATINGA_SOURCE=admin npm run caatinga:deploy
+export STELLAR_RPC_URL=https://soroban-testnet.stellar.org
+export STELLAR_NETWORK_PASSPHRASE='Test SDF Network ; September 2015'
+npx ctg deploy --network testnet --source admin --no-wire --no-generate
+npx ctg wire --network testnet --source admin
+npx ctg smoke --network testnet --source admin
+npm run caatinga:generate
 npm run contracts:status
 ```
 
-Deployment generates bindings but **does not initialize the protocol**. Follow the [initialization guide](docs/migration.md#deployment-and-initialization) before lending.
+Run this sequence only for fresh instances. Wiring initializes the protocol once and resolves IDs automatically; feeds and collateral settings are separate. For a clean clone or an existing deployment, follow the [deployment guide](docs/deployment.md).
 
 ### 4. Run the frontend
 
-Configure contract addresses in `.env` using `.env.example` as a reference, then run:
+Export the recorded deployment addresses with `npm run caatinga:sync-env`, review `.env.example` for optional settings, then run:
 
 ```bash
 npm run dev

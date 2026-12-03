@@ -1,0 +1,123 @@
+{
+  "project": "Alien_Protocol",
+  "networks": {
+    "testnet": {
+      "contracts": {
+        "deployment-factory": {
+          "contractId": "CDRJ7VINVHBZ7MWF2XJRTRA3Y5ZFMAU34VAUYMLRBTF2JZ4TDXP3PE4Q",
+          "wasmHash": "641a4af2f6d367c8018c06bc12703892040d7233296443117a3afdeeb1eb9dca",
+          "deployedAt": "2026-12-03T17:49:48.679Z",
+          "sourcePath": "./contracts/deployment-factory",
+          "wasmPath": "./target/wasm32v1-none/release/deployment_factory.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {},
+          "metadata": {
+            "rustcVersion": "rustc 1.94.1 (e408947bf 2026-03-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-03T17:49:48.678Z",
+            "checksum": "641a4af2f6d367c8018c06bc12703892040d7233296443117a3afdeeb1eb9dca"
+          }
+        },
+        "oracle-adapter": {
+          "contractId": "CAZHAQ6YNL5ZIWU2D2NS46ULW2NVZCRWRSJVHVCSFPGO22FYYQIGRJMK",
+          "wasmHash": "1933cc1c1f5d007a5b8ea41af934bd07fd952150733a71a44ac13a6790ef00bd",
+          "deployedAt": "2026-12-03T17:50:00.768Z",
+          "sourcePath": "./contracts/oracle-adapter",
+          "wasmPath": "./target/wasm32v1-none/release/oracle_adapter.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.94.1 (e408947bf 2026-03-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-03T17:50:00.768Z",
+            "checksum": "1933cc1c1f5d007a5b8ea41af934bd07fd952150733a71a44ac13a6790ef00bd"
+          }
+        },
+        "collateral-vault": {
+          "contractId": "CBGOWT7BL3S4KR3FVCJ4ZERMO4W5ER6LAGW3BQ7KRRMEZBSOHZH6K4T3",
+          "wasmHash": "bca0b33cd16eab333255a7294035645676b8929ef6da545d5f80ecfba3c9e321",
+          "deployedAt": "2026-12-03T17:50:09.847Z",
+          "sourcePath": "./contracts/collateral-vault",
+          "wasmPath": "./target/wasm32v1-none/release/collateral_vault.wasm",
+          "dependencies": [
+            "oracle-adapter"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.94.1 (e408947bf 2026-03-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-03T17:50:09.847Z",
+            "checksum": "bca0b33cd16eab333255a7294035645676b8929ef6da545d5f80ecfba3c9e321"
+          }
+        },
+        "lending-pool": {
+          "contractId": "CCLZ6EHRFIDZLKMMB7I6KD42WMUYTRZ6JKEMCK2BGTGTQVY3FMVBSF4S",
+          "wasmHash": "8dd3cfde4e13160edf51e3983a6e3a5e1263bf8ac4cac443d36f24abbb9903ce",
+          "deployedAt": "2026-12-03T17:50:18.174Z",
+          "sourcePath": "./contracts/lending-pool",
+          "wasmPath": "./target/wasm32v1-none/release/lending_pool.wasm",
+          "dependencies": [
+            "oracle-adapter",
+            "collateral-vault"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.94.1 (e408947bf 2026-03-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-03T17:50:18.174Z",
+            "checksum": "8dd3cfde4e13160edf51e3983a6e3a5e1263bf8ac4cac443d36f24abbb9903ce"
+          }
+        },
+        "liquidation-engine": {
+          "contractId": "CC3BRX5V5JJI3ZBLGHBOLVZ7L4MIPE7Y2T3F6WGFSMWTO4QWLHJF46MX",
+          "wasmHash": "cd8783fdfb8b34e872cd5525e4ab04a3398a45b77809f8eac90b961ba2de5e74",
+          "deployedAt": "2026-12-03T17:50:29.299Z",
+          "sourcePath": "./contracts/liquidation-engine",
+          "wasmPath": "./target/wasm32v1-none/release/liquidation_engine.wasm",
+          "dependencies": [
+            "oracle-adapter",
+            "collateral-vault",
+            "lending-pool"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GCJGOM2HPJGHEAGVFGIFN7SVTGWOZIH27E7JL7Q4D4VVIC4NZ7UK2VRK"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.94.1 (e408947bf 2026-03-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-03T17:50:29.299Z",
+            "checksum": "cd8783fdfb8b34e872cd5525e4ab04a3398a45b77809f8eac90b961ba2de5e74"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "deployment-factory": [],
+        "oracle-adapter": [],
+        "collateral-vault": [
+          "oracle-adapter"
+        ],
+        "lending-pool": [
+          "oracle-adapter",
+          "collateral-vault"
+        ],
+        "liquidation-engine": [
+          "oracle-adapter",
+          "collateral-vault",
+          "lending-pool"
+        ]
+      }
+    }
+  },
+  "version": 2
+}

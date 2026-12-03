@@ -1,0 +1,13 @@
+{
+  "verifiedDate": "2026-12-03",
+  "nativeContractTests": 415,
+  "compiledWasmSettlementTests": 12,
+  "frontendAndConfigTests": 35,
+  "typecheck": "passed",
+  "applicationSmokeReads": 15,
+  "applicationBindings": "all five fresh",
+  "rehearsalSmokeReads": 15,
+  "rehearsalWasmHashes": "all five match on-chain code",
+  "syncEnv": "all five exported IDs match isolated rehearsal artifacts",
+  "productionBuild": "passed"
+}
