@@ -502,3 +502,15 @@ button:hover {
 .contract-list li { border-top: 1px solid #d9d5ca; padding-top: 16px; }
 .contract-list p { margin: 8px 0; }
 .contract-list code { overflow-wrap: anywhere; }
+
+.lending-panel { margin-bottom: 24px; }
+.lending-panel fieldset { display: grid; gap: 16px; border: 0; padding: 24px 0; margin: 0; min-width: 0; }
+.lending-panel label { display: grid; gap: 8px; font-weight: 700; }
+.lending-panel input, .lending-panel select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9d5ca; border-radius: 8px; background: white; color: #20232a; font: inherit; }
+.lending-panel p { line-height: 1.5; margin: 0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.position-balances { display: flex; flex-wrap: wrap; gap: 32px; }
+.position-balances dt { color: #697076; }
+.position-balances dd { margin: 6px 0 0; font-size: 1.4rem; font-weight: 700; }
+.transaction-status { overflow-wrap: anywhere; padding-top: 16px; }
+:focus-visible { outline: 3px solid #338575; outline-offset: 3px; }

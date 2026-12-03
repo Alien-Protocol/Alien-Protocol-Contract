@@ -1,6 +1,7 @@
 import { WalletProvider } from "@caatinga/client/react";
 import type { CaatingaArtifacts } from "@caatinga/core/browser";
 import artifactsJson from "../caatinga.artifacts.json";
+import { LendingPanel } from "./components/LendingPanel";
 import { WalletButton } from "./components/WalletButton";
 import { WalletModal } from "./components/WalletModal";
 import { appNetwork } from "./network.js";
@@ -26,12 +27,13 @@ export default function App() {
           </div>
           <WalletButton />
         </header>
+        <LendingPanel key={appNetwork.name} />
         <section className="protocol-panel" aria-labelledby="protocol-title">
           <div className="protocol-panel__header">
             <h2 id="protocol-title">Protocol contracts</h2>
             <span className="network-pill">{appNetwork.name}</span>
           </div>
-          <p>Explore the contracts behind Alien Protocol. Lending actions are not available in this app yet.</p>
+          <p>Contract addresses recorded for the selected network.</p>
           <ul className="contract-list">
             {contracts.map(([key, name, description]) => {
               const contractId = artifacts.networks?.[appNetwork.name]?.contracts?.[key]?.contractId;

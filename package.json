@@ -20,7 +20,8 @@
     "contracts:test:wasm": "npm run contracts:build && ALIEN_PROTOCOL_WASM_DIR=\"$PWD/target/wasm32v1-none/release\" cargo test --locked -p liquidation-engine test_engine_integration",
     "contracts:fmt": "cargo fmt --all --check",
     "contracts:lint": "npm run contracts:test:fixture && cargo clippy --locked --workspace --all-targets --all-features -- -D warnings",
-    "contracts:status": "ctg status --network testnet"
+    "contracts:status": "ctg status --network testnet",
+    "contracts:generate": "npm run contracts:build && node scripts/generate-bindings.mjs"
   },
   "dependencies": {
     "@caatinga/client": "^3.14.1",

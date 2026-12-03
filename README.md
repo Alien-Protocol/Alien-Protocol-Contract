@@ -214,6 +214,14 @@ See the [initialization guide](docs/migration.md#deployment-and-initialization),
 
 ### 5. Start the frontend
 
+Generate frontend clients from the local contracts without deploying:
+
+```bash
+npm run contracts:generate
+```
+
+This builds all five WASMs and writes their typed clients, argument types, errors, and embedded contract specifications to `src/contracts/generated/<contract>/src/index.ts`. Regenerate after changing Rust contract interfaces. `src/contracts/protocol.ts` registers these clients for the React UI; contract addresses still come from `caatinga.artifacts.json`. Deployment-based generation remains available with `npm run caatinga:generate`.
+
 ```bash
 npm run dev
 
@@ -222,7 +230,7 @@ npm run build
 npm run preview
 ```
 
-The React/Vite frontend displays the five protocol contracts, their recorded deployment addresses, and wallet connection. Lending interactions are not implemented in the UI yet. The initialization template's counter contract and interface have been removed.
+The React/Vite frontend displays the five protocol contracts, their recorded deployment addresses, and wallet connection. The UI supports collateral deposits and withdrawals, liquidity supply and withdrawal, borrowing, repayment, and wallet balance reads. It uses generated TypeScript bindings for protocol contracts, loads external token specifications at runtime, and reads token decimals before encoding amounts. Deploy and initialize the contracts, then rebuild the frontend to include the recorded addresses. The initialization template's counter contract and interface have been removed.
 
 ## 🧪 Quality checks
 
