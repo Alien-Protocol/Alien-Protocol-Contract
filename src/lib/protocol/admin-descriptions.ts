@@ -14,15 +14,23 @@ export const adminDescriptions: Record<string, string> = {
   set_pool: "Change the connected lending pool contract.",
   set_vault: "Change the connected collateral vault contract.",
   set_oracle: "Change the connected price oracle contract.",
-  set_admin: "Transfer this contract’s administration to a new address. The current wallet loses admin access once confirmed.",
-  set_lending_pool: "Change the vault’s lending pool. Existing debt must be cleared before switching pools.",
+  set_admin:
+    "Transfer this contract’s administration to a new address. The current wallet loses admin access once confirmed.",
+  set_lending_pool:
+    "Change the vault’s lending pool. Existing debt must be cleared before switching pools.",
   set_liquidation_engine: "Choose the contract authorized to seize collateral during liquidations.",
-  upgrade: "Install an already-uploaded WASM by its hash. Then finalize the upgrade to verify the expected contract version.",
-  finalize_upgrade: "Verify the pending WASM and expected version, then record completion. This maintenance step is permissionless on-chain.",
-  migrate: "Advance the vault’s storage schema to a version supported by the installed code. Complete position-index migration first when moving to schema 3.",
-  migrate_position_index: "Move legacy positions into the paginated index in bounded batches. Repeat until complete. This maintenance step is permissionless on-chain.",
-  set_rwa_feed: "Configure RedStone as the first price source and Reflector as fallback. Target decimals must match the vault’s oracle price decimals.",
-  set_redstone_config: "Set the trusted RedStone signer addresses and the minimum number of signatures required for a payload.",
-  write_prices: "Verify a signed RedStone payload and store prices for the listed feed IDs. Admins and authorized feeders may submit this action.",
+  upgrade:
+    "Install an already-uploaded WASM by its hash. Then finalize the upgrade to verify the expected contract version.",
+  finalize_upgrade:
+    "Verify the pending WASM and expected version, then record completion. This maintenance step is permissionless on-chain.",
+  migrate:
+    "Advance the vault’s storage schema to a version supported by the installed code. Complete position-index migration first when moving to schema 3.",
+  migrate_position_index:
+    "Move legacy positions into the paginated index in bounded batches. Repeat until complete. This maintenance step is permissionless on-chain.",
+  set_rwa_feed:
+    "Configure RedStone as the first price source and Reflector as fallback. Target decimals must match the vault’s oracle price decimals.",
+  set_redstone_config:
+    "Set the trusted RedStone signer addresses and the minimum number of signatures required for a payload.",
+  write_prices:
+    "Verify a signed RedStone payload and store prices for the listed feed IDs. Admins and authorized feeders may submit this action.",
 };
-

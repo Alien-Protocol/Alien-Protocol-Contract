@@ -56,14 +56,11 @@ export function TxProvider({ children }: { children: ReactNode }) {
   const [txHash, setTxHash] = useState<string | null>(null);
   const active = useRef(false);
 
-  const pushToast = useCallback(
-    (message: string, tone: Toast["tone"] = "success") => {
-      if (tone === "error") toast.error(message);
-      else if (tone === "info") toast.info(message);
-      else toast.success(message);
-    },
-    [],
-  );
+  const pushToast = useCallback((message: string, tone: Toast["tone"] = "success") => {
+    if (tone === "error") toast.error(message);
+    else if (tone === "info") toast.info(message);
+    else toast.success(message);
+  }, []);
 
   const dismissToast = useCallback((id: string) => {
     void id;
@@ -156,18 +153,7 @@ export function TxProvider({ children }: { children: ReactNode }) {
       dismissToast,
       pushToast,
     }),
-    [
-      open,
-      phase,
-      request,
-      error,
-      txHash,
-      expertUrl,
-      execute,
-      close,
-      dismissToast,
-      pushToast,
-    ],
+    [open, phase, request, error, txHash, expertUrl, execute, close, dismissToast, pushToast],
   );
 
   return <TxContext.Provider value={value}>{children}</TxContext.Provider>;

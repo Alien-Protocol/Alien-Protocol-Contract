@@ -1,4 +1,3 @@
-// Stable integration boundary. Caatinga owns only the generated directories.
 import * as vault from "./generated/collateral-vault/src";
 import * as pool from "./generated/lending-pool/src";
 import * as oracle from "./generated/oracle-adapter/src";

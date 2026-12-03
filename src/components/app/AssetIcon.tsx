@@ -38,8 +38,19 @@ const RWA_FALLBACK: Record<string, (size: number) => ReactNode> = {
   tINV: (s) => <TinvLogo size={s} />,
 };
 
-const TOKEN_VARIANTS = new Map(tokens.map(token => [token.symbol.toUpperCase(),
-  token.variants.includes("branded") ? "branded" : token.variants.includes("mono") ? "mono" : "background"] as const));
+const TOKEN_VARIANTS = new Map(
+  tokens.map(
+    (token) =>
+      [
+        token.symbol.toUpperCase(),
+        token.variants.includes("branded")
+          ? "branded"
+          : token.variants.includes("mono")
+            ? "mono"
+            : "background",
+      ] as const,
+  ),
+);
 
 export function AssetIcon({
   symbol,
@@ -58,7 +69,11 @@ export function AssetIcon({
   const url = localLogo ?? (asset ? logos[asset] : undefined);
   const web3 = WEB3_ICONS[symbol];
   const rwa = RWA_FALLBACK[symbol];
-  const fallback = <span className="grid h-full w-full place-items-center bg-white font-sans text-[11px] font-bold text-black">{symbol.slice(0, 2).toUpperCase()}</span>;
+  const fallback = (
+    <span className="grid h-full w-full place-items-center bg-white font-sans text-[11px] font-bold text-black">
+      {symbol.slice(0, 2).toUpperCase()}
+    </span>
+  );
 
   return (
     <span
@@ -73,17 +88,27 @@ export function AssetIcon({
       {url && failedUrl !== url ? (
         // Bundled artwork takes priority; other issuer art is tied to a contract ID.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" width={size} height={size} className={cn("h-full w-full", localLogo ? "object-contain" : "object-cover")} onError={() => setFailedUrl(url)} />
-      ) : web3 ? (
-        <web3.Icon
-          size={size}
-          variant={web3.variant}
-          className="h-full w-full"
+        <img
+          src={url}
+          alt=""
+          width={size}
+          height={size}
+          className={cn("h-full w-full", localLogo ? "object-contain" : "object-cover")}
+          onError={() => setFailedUrl(url)}
         />
+      ) : web3 ? (
+        <web3.Icon size={size} variant={web3.variant} className="h-full w-full" />
       ) : rwa ? (
         rwa(size)
       ) : (
-        <TokenIcon key={symbol} symbol={symbol} size={size} variant={TOKEN_VARIANTS.get(symbol.toUpperCase()) ?? "branded"} className="h-full w-full" fallback={fallback} />
+        <TokenIcon
+          key={symbol}
+          symbol={symbol}
+          size={size}
+          variant={TOKEN_VARIANTS.get(symbol.toUpperCase()) ?? "branded"}
+          className="h-full w-full"
+          fallback={fallback}
+        />
       )}
     </span>
   );

@@ -64,12 +64,7 @@ export type PoolStats = {
   tvlUsd: number;
 };
 
-export type VaultPauseKey =
-  | "deposit"
-  | "borrow"
-  | "withdraw"
-  | "liquidation"
-  | "recovery";
+export type VaultPauseKey = "deposit" | "borrow" | "withdraw" | "liquidation" | "recovery";
 
 export type PoolPauseKey = "supply" | "borrow" | "repay" | "withdrawLiquidity";
 

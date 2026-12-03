@@ -30,13 +30,10 @@ export function AmountInput({
   const n = Number(value.replace(/,/g, "")) || 0;
   const usd = usdPrice != null ? n * usdPrice : undefined;
   return (
-    <div
-      className={cn(
-        "glass-field border p-3",
-        disabled && "opacity-50",
-      )}
-    >
-      <label htmlFor={inputId} className="mb-1 block text-sm text-white/75">Amount</label>
+    <div className={cn("glass-field border p-3", disabled && "opacity-50")}>
+      <label htmlFor={inputId} className="mb-1 block text-sm text-white/75">
+        Amount
+      </label>
       <div className="flex items-center justify-between gap-3">
         <input
           id={inputId}
@@ -56,18 +53,26 @@ export function AmountInput({
         </span>
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-exo text-sm text-white/75">
-        <span className="tabular-nums">
-          {usd != null ? formatUsd(usd) : "—"}
-        </span>
+        <span className="tabular-nums">{usd != null ? formatUsd(usd) : "—"}</span>
         <span className="flex min-w-0 flex-wrap items-center gap-2">
           {max != null ? (
             <>
-              <span className="tabular-nums">{maxLabel}: {formatAmount(max)} {symbol}</span>
+              <span className="tabular-nums">
+                {maxLabel}: {formatAmount(max)} {symbol}
+              </span>
               <button
                 type="button"
                 className="min-h-11 px-2 sm:min-h-7 sm:px-1 font-semibold text-white underline underline-offset-4 hover:text-white/80 focus-visible:outline-2 disabled:opacity-50"
                 disabled={disabled}
-                onClick={() => onChange(maxValue ?? max.toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 20 }))}
+                onClick={() =>
+                  onChange(
+                    maxValue ??
+                      max.toLocaleString("en-US", {
+                        useGrouping: false,
+                        maximumFractionDigits: 20,
+                      }),
+                  )
+                }
               >
                 Max
               </button>

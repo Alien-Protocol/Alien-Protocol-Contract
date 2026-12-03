@@ -25,9 +25,7 @@ const ALIEN_THEME = {
 };
 
 export function walletNetwork(): Networks {
-  return appConfig.stellarNetwork === "public"
-    ? Networks.PUBLIC
-    : Networks.TESTNET;
+  return appConfig.stellarNetwork === "public" ? Networks.PUBLIC : Networks.TESTNET;
 }
 
 async function buildModules(): Promise<ModuleInterface[]> {
@@ -35,9 +33,8 @@ async function buildModules(): Promise<ModuleInterface[]> {
 
   const projectId = appConfig.walletConnectProjectId;
   if (projectId) {
-    const { WalletConnectModule, WalletConnectTargetChain } = await import(
-      "@creit.tech/stellar-wallets-kit/modules/wallet-connect"
-    );
+    const { WalletConnectModule, WalletConnectTargetChain } =
+      await import("@creit.tech/stellar-wallets-kit/modules/wallet-connect");
     modules.push(
       new WalletConnectModule({
         projectId,
@@ -49,10 +46,7 @@ async function buildModules(): Promise<ModuleInterface[]> {
         metadata: {
           name: "Alien Protocol",
           description: "RWA lending infrastructure on Stellar + Soroban",
-          url:
-            typeof window !== "undefined"
-              ? window.location.origin
-              : "https://alienprotocol.app",
+          url: typeof window !== "undefined" ? window.location.origin : "https://alienprotocol.app",
           icons: [
             typeof window !== "undefined"
               ? `${window.location.origin}/Alien-Protocol_2.png`
@@ -66,7 +60,6 @@ async function buildModules(): Promise<ModuleInterface[]> {
   return modules;
 }
 
-/** Idempotent client-side kit bootstrap. */
 export async function ensureStellarKit(): Promise<typeof StellarWalletsKit> {
   if (typeof window === "undefined") {
     throw new Error("Stellar Wallets Kit is browser-only");

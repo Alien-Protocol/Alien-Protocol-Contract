@@ -17,9 +17,7 @@ export function GlassCard({
 
   return (
     <Card className="relative min-w-0 overflow-hidden py-(--card-spacing)">
-      <CardContent className={cn("px-(--card-spacing)", className)}>
-        {children}
-      </CardContent>
+      <CardContent className={cn("px-(--card-spacing)", className)}>{children}</CardContent>
     </Card>
   );
 }
@@ -44,9 +42,7 @@ export function MetricCard({
         <div className="mt-2 break-words font-exo text-xl font-semibold tracking-tight text-white tabular-nums sm:text-2xl">
           {value}
         </div>
-        {hint ? (
-          <p className="mt-2 font-exo text-sm text-white/40">{hint}</p>
-        ) : null}
+        {hint ? <p className="mt-2 font-exo text-sm text-white/40">{hint}</p> : null}
       </CardContent>
     </Card>
   );

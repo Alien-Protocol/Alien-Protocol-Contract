@@ -60,12 +60,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
           }
         });
 
-        offWallet = StellarWalletsKit.on(
-          KitEventType.WALLET_SELECTED,
-          (event) => {
-            setWalletId(event.payload.id ?? null);
-          },
-        );
+        offWallet = StellarWalletsKit.on(KitEventType.WALLET_SELECTED, (event) => {
+          setWalletId(event.payload.id ?? null);
+        });
 
         offDisconnect = StellarWalletsKit.on(KitEventType.DISCONNECT, () => {
           protocol.setAccount(null);
@@ -109,8 +106,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       toast.success("Wallet connected");
     } catch (err) {
       setStatus(address ? "connected" : "disconnected");
-      const message =
-        err instanceof Error ? err.message : "Wallet connection cancelled";
+      const message = err instanceof Error ? err.message : "Wallet connection cancelled";
       if (!/cancel|abort|dismiss/i.test(message)) {
         toast.error(message);
       }
@@ -138,8 +134,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       const StellarWalletsKit = await ensureStellarKit();
       await StellarWalletsKit.profileModal();
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Could not open wallet profile";
+      const message = err instanceof Error ? err.message : "Could not open wallet profile";
       toast.error(message);
     }
   }, [address]);
@@ -157,9 +152,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     [status, address, walletId, connect, disconnect, openProfile],
   );
 
-  return (
-    <WalletContext.Provider value={value}>{children}</WalletContext.Provider>
-  );
+  return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
 
 export function useWallet() {

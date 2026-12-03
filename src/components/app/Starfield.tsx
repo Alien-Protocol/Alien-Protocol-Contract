@@ -49,12 +49,7 @@ export function Starfield({ density = 220 }: { density?: number }) {
       window.removeEventListener("resize", resize);
     };
   }, [density]);
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-    />
-  );
+  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0 h-full w-full" />;
 }
 
 export function SpaceFx() {

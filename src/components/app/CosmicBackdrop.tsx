@@ -1,13 +1,8 @@
 "use client";
 
-/** Shared deep-space scenery — black & white only. */
 export function CosmicBackdrop() {
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden grayscale"
-      aria-hidden
-    >
-      {/* Galaxies */}
+    <div className="pointer-events-none fixed inset-0 z-[1] overflow-hidden grayscale" aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/galaxy-nebula.png"
@@ -21,7 +16,6 @@ export function CosmicBackdrop() {
         className="absolute -right-[14%] bottom-[6%] h-[46vmin] w-auto max-w-none animate-spin-slower opacity-25 mix-blend-screen sm:opacity-35"
       />
 
-      {/* Voyager satellite pass */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/voyager-satellite.png"

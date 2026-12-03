@@ -23,7 +23,5 @@ export function EmptyState({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return (
-    <div className={cn("animate-pulse rounded-none bg-white/8", className ?? "h-8")} />
-  );
+  return <div className={cn("animate-pulse rounded-none bg-white/8", className ?? "h-8")} />;
 }

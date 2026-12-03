@@ -30,7 +30,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { roles } = useAdmin();
   const links = roles.length ? [...NAV, { href: "/app/admin", label: "Admin" }] : NAV;
   useEffect(() => {
-    if (isConnected && state.loadError) toast.error("Unable to update balances", { id: "protocol-load", description: "Please check your connection. We will retry automatically." });
+    if (isConnected && state.loadError)
+      toast.error("Unable to update balances", {
+        id: "protocol-load",
+        description: "Please check your connection. We will retry automatically.",
+      });
     else toast.dismiss("protocol-load");
   }, [isConnected, state.loadError]);
   const path = usePathname();
@@ -42,13 +46,43 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SiteHeader links={links} path={path} action={<ConnectWalletButton compact />} />
 
         <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] sm:px-6 sm:pb-10 sm:pt-[calc(6.25rem+env(safe-area-inset-top))] lg:px-8">
-          {isConnected && <><PauseBanner /><StaleOracleBanner /></>}
+          {isConnected && (
+            <>
+              <PauseBanner />
+              <StaleOracleBanner />
+            </>
+          )}
           <main key={address} className="app-fade min-w-0 flex-1">
             {!isConnected ? (
-              <EmptyState title="Connect your wallet" body="Connect to view your balances and position." action={<ConnectWalletButton />} />
-            ) : (<>
-            {appConfig.dataSource === "http" && !state.assets.length && path !== "/app/admin" && path !== "/app/activity" ? state.loadError ? <div className="border border-white/30 bg-[#101010] p-8 text-center"><Button className="mt-5" variant="outline" onClick={() => window.location.reload()}>Reload page</Button></div> : <AlienSkeleton /> : children}
-            </>)}
+              <EmptyState
+                title="Connect your wallet"
+                body="Connect to view your balances and position."
+                action={<ConnectWalletButton />}
+              />
+            ) : (
+              <>
+                {appConfig.dataSource === "http" &&
+                !state.assets.length &&
+                path !== "/app/admin" &&
+                path !== "/app/activity" ? (
+                  state.loadError ? (
+                    <div className="border border-white/30 bg-[#101010] p-8 text-center">
+                      <Button
+                        className="mt-5"
+                        variant="outline"
+                        onClick={() => window.location.reload()}
+                      >
+                        Reload page
+                      </Button>
+                    </div>
+                  ) : (
+                    <AlienSkeleton />
+                  )
+                ) : (
+                  children
+                )}
+              </>
+            )}
           </main>
         </div>
       </div>

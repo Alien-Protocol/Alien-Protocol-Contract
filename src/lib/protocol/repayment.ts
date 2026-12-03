@@ -20,7 +20,9 @@ export function rawToAmount(raw: bigint, decimals: number): string {
 export function repayMax(debt: Debt | undefined, walletBalance: number, decimals: number): string {
   if (!debt || debt.total <= 0 || walletBalance <= 0) return "0";
   const scale = BigInt(10) ** BigInt(decimals);
-  const total = debt.totalRaw ? BigInt(debt.totalRaw) : BigInt(Math.round(debt.total * Number(scale)));
+  const total = debt.totalRaw
+    ? BigInt(debt.totalRaw)
+    : BigInt(Math.round(debt.total * Number(scale)));
   const wallet = BigInt(Math.floor(walletBalance * Number(scale) + 1e-7));
   if (wallet < total) {
     const maxPartial = total > MIN_REMAINING_DEBT_RAW ? total - MIN_REMAINING_DEBT_RAW : BigInt(0);
@@ -36,7 +38,11 @@ export function repayMax(debt: Debt | undefined, walletBalance: number, decimals
   return rawToAmount(wallet < target ? wallet : target, decimals);
 }
 
-export function leavesDust(amount: string, totalRaw: string | undefined, decimals: number): boolean {
+export function leavesDust(
+  amount: string,
+  totalRaw: string | undefined,
+  decimals: number,
+): boolean {
   if (!totalRaw) return false;
   const raw = amountToRaw(amount, decimals);
   if (raw === null) return false;

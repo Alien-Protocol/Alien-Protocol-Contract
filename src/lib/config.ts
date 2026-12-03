@@ -7,7 +7,11 @@ function readDataSource(): DataSource {
 }
 
 function readStellarNetwork(): StellarNetwork {
-  const value = (process.env.NEXT_PUBLIC_CAATINGA_NETWORK || process.env.NEXT_PUBLIC_STELLAR_NETWORK)?.trim().toLowerCase();
+  const value = (
+    process.env.NEXT_PUBLIC_CAATINGA_NETWORK || process.env.NEXT_PUBLIC_STELLAR_NETWORK
+  )
+    ?.trim()
+    .toLowerCase();
   return value === "public" || value === "mainnet" ? "public" : "testnet";
 }
 
@@ -19,7 +23,5 @@ export const appConfig = {
   pollIntervalMs: Number(process.env.NEXT_PUBLIC_POLL_INTERVAL_MS ?? 8_000),
   requestTimeoutMs: Number(process.env.NEXT_PUBLIC_REQUEST_TIMEOUT_MS ?? 15_000),
   stellarNetwork: readStellarNetwork(),
-  /** Optional — enables WalletConnect / mobile wallets in the kit modal */
-  walletConnectProjectId:
-    process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim() ?? "",
+  walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID?.trim() ?? "",
 } as const;

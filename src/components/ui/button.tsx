@@ -12,12 +12,9 @@ const buttonVariants = cva(
           "relative overflow-hidden bg-primary text-primary-foreground border-primary hover:bg-white/90 animate-[btn-pulse_2.5s_ease-in-out_infinite] after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.35)_50%,transparent_100%)] after:translate-x-[-100%] after:transition-transform after:duration-500 hover:after:translate-x-full",
         outline:
           "border-white/30 bg-transparent text-white/70 hover:border-white hover:bg-white hover:text-black",
-        secondary:
-          "border-white/20 bg-white/5 text-white hover:bg-white/10",
-        ghost:
-          "border-transparent bg-transparent text-white/70 hover:bg-white/10 hover:text-white",
-        destructive:
-          "border-white/65 bg-transparent text-white hover:bg-white hover:text-black",
+        secondary: "border-white/20 bg-white/5 text-white hover:bg-white/10",
+        ghost: "border-transparent bg-transparent text-white/70 hover:bg-white/10 hover:text-white",
+        destructive: "border-white/65 bg-transparent text-white hover:bg-white hover:text-black",
         link: "border-transparent text-white underline-offset-4 hover:underline tracking-normal font-exo font-medium normal-case",
       },
       size: {

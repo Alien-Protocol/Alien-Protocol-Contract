@@ -2,13 +2,7 @@ import { truncateAddress } from "@/lib/format";
 import { USER_LABELS } from "@/lib/protocol/constants";
 import { cn } from "@/lib/cn";
 
-export function AddressChip({
-  address,
-  className,
-}: {
-  address: string;
-  className?: string;
-}) {
+export function AddressChip({ address, className }: { address: string; className?: string }) {
   const label = USER_LABELS[address];
   return (
     <span

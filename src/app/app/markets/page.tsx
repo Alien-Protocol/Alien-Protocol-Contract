@@ -7,12 +7,7 @@ import { PageHeader } from "@/components/app/PageHeader";
 import { RelativeTime } from "@/components/app/RelativeTime";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import {
   Table,
   TableBody,
@@ -81,9 +76,7 @@ export default function MarketsPage() {
                       <span className="inline-flex items-center gap-3">
                         <AssetIcon symbol={a.symbol} asset={a.asset} size={40} />
                         <span>
-                          <span className="block text-[15px] font-semibold">
-                            {a.symbol}
-                          </span>
+                          <span className="block text-[15px] font-semibold">{a.symbol}</span>
                           <span className="text-sm text-white/45">{a.name}</span>
                         </span>
                       </span>
@@ -113,17 +106,21 @@ export default function MarketsPage() {
                         <BpsBadge bps={a.liquidationThresholdBps} />
                       )}
                     </TableCell>
-                    <TableCell data-label="Deposited / supplied" className="px-3 py-4 text-right tabular-nums">
+                    <TableCell
+                      data-label="Deposited / supplied"
+                      className="px-3 py-4 text-right tabular-nums"
+                    >
                       {isUsdc
                         ? formatUsd(state.pool.totalSupply)
-                        : !px?.fresh ? "—" : formatUsd(
-                            state.analytics.collateralPosted[a.symbol] ?? 0,
-                          )}
+                        : !px?.fresh
+                          ? "—"
+                          : formatUsd(state.analytics.collateralPosted[a.symbol] ?? 0)}
                     </TableCell>
-                    <TableCell data-label="Utilization" className="px-5 py-4 text-right tabular-nums">
-                      {isUsdc
-                        ? `${(state.pool.utilizationBps / 100).toFixed(2)}%`
-                        : "—"}
+                    <TableCell
+                      data-label="Utilization"
+                      className="px-5 py-4 text-right tabular-nums"
+                    >
+                      {isUsdc ? `${(state.pool.utilizationBps / 100).toFixed(2)}%` : "—"}
                     </TableCell>
                   </TableRow>
                 );
@@ -174,19 +171,13 @@ function AssetDrawer({
 
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
-      <SheetContent
-        side="right"
-        className="w-full max-w-md p-6"
-        showCloseButton={false}
-      >
+      <SheetContent side="right" className="w-full max-w-md p-6" showCloseButton={false}>
         <SheetHeader className="p-0 text-left">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <AssetIcon symbol={asset.symbol} asset={asset.asset} size={44} />
               <div>
-                <SheetTitle className="font-orbitron text-lg">
-                  {asset.symbol}
-                </SheetTitle>
+                <SheetTitle className="font-orbitron text-lg">{asset.symbol}</SheetTitle>
                 <p className="text-sm text-white/50">{asset.name}</p>
               </div>
             </div>
@@ -216,14 +207,19 @@ function AssetDrawer({
           />
           <Row k="Price" v={px ? formatUsd(px.price) : "Price unavailable"} />
           {px && <Row k="Observed" v={new Date(px.timestamp * 1000).toUTCString()} />}
-          <Row k="Price source" v={!px ? "Unavailable" : px.fresh ? "Contract oracle · Fresh" : "Stale price"} />
+          <Row
+            k="Price source"
+            v={!px ? "Unavailable" : px.fresh ? "Contract oracle · Fresh" : "Stale price"}
+          />
         </dl>
 
         <div className="mt-6 flex flex-col gap-2">
-          {asset.symbol !== "USDC" ? (asset.supported &&
-            <Button asChild>
-              <Link href="/app/vault">Use as collateral</Link>
-            </Button>
+          {asset.symbol !== "USDC" ? (
+            asset.supported && (
+              <Button asChild>
+                <Link href="/app/vault">Use as collateral</Link>
+              </Button>
+            )
           ) : (
             <>
               <Button asChild>

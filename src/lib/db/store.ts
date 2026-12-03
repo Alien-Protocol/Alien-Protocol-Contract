@@ -2,9 +2,14 @@ import type { AssetConfig } from "../protocol/types";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 
 export type StoredTransaction = {
-  hash: string; wallet: string; contract: string; method: string;
-  args: Record<string, unknown>; status: "pending" | "success" | "failed";
-  created_at: string; confirmed_at?: string | null;
+  hash: string;
+  wallet: string;
+  contract: string;
+  method: string;
+  args: Record<string, unknown>;
+  status: "pending" | "success" | "failed";
+  created_at: string;
+  confirmed_at?: string | null;
 };
 
 export function createStore(sql: NeonQueryFunction<false, false>, scope: string) {
@@ -58,16 +63,20 @@ export function createStore(sql: NeonQueryFunction<false, false>, scope: string)
           WHERE alien_transactions.status = 'pending'`,
       ]);
     },
-    async history(wallet: string, limit = 100, before?: { at: string; hash: string }): Promise<StoredTransaction[]> {
-      return await sql`SELECT hash, wallet, contract, method, args, status, created_at, confirmed_at
+    async history(
+      wallet: string,
+      limit = 100,
+      before?: { at: string; hash: string },
+    ): Promise<StoredTransaction[]> {
+      return (await sql`SELECT hash, wallet, contract, method, args, status, created_at, confirmed_at
         FROM alien_transactions WHERE scope = ${scope} AND wallet = ${wallet}
         AND (${before?.at ?? null}::timestamptz IS NULL OR (created_at, hash) < (${before?.at ?? null}::timestamptz, ${before?.hash ?? ""}))
-        ORDER BY created_at DESC, hash DESC LIMIT ${limit}` as StoredTransaction[];
+        ORDER BY created_at DESC, hash DESC LIMIT ${limit}`) as StoredTransaction[];
     },
     async pending(wallet: string): Promise<StoredTransaction[]> {
-      return await sql`SELECT hash, wallet, contract, method, args, status, created_at FROM alien_transactions
+      return (await sql`SELECT hash, wallet, contract, method, args, status, created_at FROM alien_transactions
         WHERE scope = ${scope} AND wallet = ${wallet} AND status = 'pending'
-        AND checked_at < now() - interval '10 seconds' ORDER BY checked_at LIMIT 5` as StoredTransaction[];
+        AND checked_at < now() - interval '10 seconds' ORDER BY checked_at LIMIT 5`) as StoredTransaction[];
     },
     async checked(hash: string) {
       await sql`UPDATE alien_transactions SET checked_at = now() WHERE scope = ${scope} AND hash = ${hash}`;

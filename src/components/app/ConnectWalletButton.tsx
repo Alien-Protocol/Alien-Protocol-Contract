@@ -14,20 +14,8 @@ import { useProtocolState } from "@/hooks/useProtocol";
 import { formatAmount, truncateAddress } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export function ConnectWalletButton({
-  compact = false,
-}: {
-  compact?: boolean;
-}) {
-  const {
-    status,
-    address,
-    walletId,
-    connect,
-    disconnect,
-    openProfile,
-    isConnected,
-  } = useWallet();
+export function ConnectWalletButton({ compact = false }: { compact?: boolean }) {
+  const { status, address, walletId, connect, disconnect, openProfile, isConnected } = useWallet();
   const { wallets, assets } = useProtocolState();
   const bal = address ? (wallets[address] ?? {}) : {};
 
@@ -66,31 +54,39 @@ export function ConnectWalletButton({
           </span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-[min(18rem,calc(100vw-1.5rem))] p-4"
-      >
+      <DropdownMenuContent align="end" className="w-[min(18rem,calc(100vw-1.5rem))] p-4">
         <DropdownMenuLabel className="p-0 font-normal">
           {walletId ? (
             <p className="mb-1 font-orbitron text-[10px] uppercase tracking-[0.16em] text-white/45">
               {walletId}
             </p>
           ) : null}
-          <p className="break-all font-exo text-xs leading-relaxed text-white/70">
-            {address}
-          </p>
+          <p className="break-all font-exo text-xs leading-relaxed text-white/70">{address}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator className="my-3 bg-white/15" />
         <div className="space-y-2 font-exo text-sm tabular-nums text-white/80">
           <p className="flex items-center gap-2">
-            <AssetIcon symbol="USDC" asset={assets.find(a => a.symbol === "USDC")?.asset} size={20} /> {formatAmount(bal.USDC ?? 0)}{" "}
-            USDC
+            <AssetIcon
+              symbol="USDC"
+              asset={assets.find((a) => a.symbol === "USDC")?.asset}
+              size={20}
+            />{" "}
+            {formatAmount(bal.USDC ?? 0)} USDC
           </p>
           <p className="flex items-center gap-2">
-            <AssetIcon symbol="XLM" asset={assets.find(a => a.symbol === "XLM")?.asset} size={20} /> {formatAmount(bal.XLM ?? 0)} XLM
+            <AssetIcon
+              symbol="XLM"
+              asset={assets.find((a) => a.symbol === "XLM")?.asset}
+              size={20}
+            />{" "}
+            {formatAmount(bal.XLM ?? 0)} XLM
           </p>
           <p className="flex items-center gap-2">
-            <AssetIcon symbol="tBILL" asset={assets.find(a => a.symbol === "tBILL")?.asset} size={20} />{" "}
+            <AssetIcon
+              symbol="tBILL"
+              asset={assets.find((a) => a.symbol === "tBILL")?.asset}
+              size={20}
+            />{" "}
             {formatAmount(bal.tBILL ?? 0)} tBILL
           </p>
         </div>

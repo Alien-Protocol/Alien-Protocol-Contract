@@ -22,8 +22,8 @@ export default function LendPage() {
   const state = useProtocolState();
   const { execute } = useTx();
   const symbol = state.pool.borrowAsset;
-  const token = state.assets.find(a => a.symbol === symbol);
-  const tokenPrice = state.prices.find(p => p.symbol === symbol && p.fresh)?.price;
+  const token = state.assets.find((a) => a.symbol === symbol);
+  const tokenPrice = state.prices.find((p) => p.symbol === symbol && p.fresh)?.price;
   const tokenText = (value: number) => `${formatAmount(value)} ${symbol}`;
   const user = address ?? ADDRESSES.you;
   const [amount, setAmount] = useState("");
@@ -44,8 +44,16 @@ export default function LendPage() {
       />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Total supply" value={tokenText(state.pool.totalSupply)} accent="violet" />
-        <MetricCard label="Total borrowed" value={tokenText(state.pool.totalBorrowed)} accent="red" />
+        <MetricCard
+          label="Total supply"
+          value={tokenText(state.pool.totalSupply)}
+          accent="violet"
+        />
+        <MetricCard
+          label="Total borrowed"
+          value={tokenText(state.pool.totalBorrowed)}
+          accent="red"
+        />
         <MetricCard
           label="Available liquidity"
           value={tokenText(state.pool.availableLiquidity)}

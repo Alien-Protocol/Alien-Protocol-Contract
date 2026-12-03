@@ -11,11 +11,8 @@ function coingeckoConfig() {
   const apiKey = process.env.COINGECKO_API_KEY?.trim() ?? "";
   const apiBase =
     process.env.COINGECKO_API_BASE?.replace(/\/$/, "") ||
-    (plan === "pro"
-      ? "https://pro-api.coingecko.com/api/v3"
-      : "https://api.coingecko.com/api/v3");
-  const headerName =
-    plan === "pro" ? "x-cg-pro-api-key" : "x-cg-demo-api-key";
+    (plan === "pro" ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3");
+  const headerName = plan === "pro" ? "x-cg-pro-api-key" : "x-cg-demo-api-key";
   return { apiBase, apiKey, headerName };
 }
 
@@ -23,12 +20,17 @@ function assetCoinIds(): Record<string, string> {
   try {
     const configured: unknown = JSON.parse(process.env.ASSET_COINGECKO_IDS || "{}");
     if (!configured || typeof configured !== "object" || Array.isArray(configured)) return {};
-    return Object.fromEntries(Object.entries(configured).filter(([asset, id]) =>
-      /^C[A-Z2-7]{55}$/.test(asset) && typeof id === "string" && /^[a-z0-9-]+$/.test(id)));
-  } catch { return {}; }
+    return Object.fromEntries(
+      Object.entries(configured).filter(
+        ([asset, id]) =>
+          /^C[A-Z2-7]{55}$/.test(asset) && typeof id === "string" && /^[a-z0-9-]+$/.test(id),
+      ),
+    );
+  } catch {
+    return {};
+  }
 }
 
-/** One CoinGecko /coins/markets call → symbol → logo URL. */
 export async function fetchCoingeckoLogos(): Promise<AssetLogoMap> {
   const { apiBase, apiKey, headerName } = coingeckoConfig();
   const assetIds = assetCoinIds();

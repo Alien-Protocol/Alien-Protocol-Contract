@@ -14,17 +14,17 @@ export function PreviewPanel({
       </p>
       <div className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-2 sm:gap-x-4 gap-y-2 font-exo text-sm">
         <span />
-        <span className="text-right text-[11px] uppercase tracking-wider text-white/35">
-          Now
-        </span>
-        <span className="text-right text-[11px] uppercase tracking-wider text-white/35">
-          After
-        </span>
+        <span className="text-right text-[11px] uppercase tracking-wider text-white/35">Now</span>
+        <span className="text-right text-[11px] uppercase tracking-wider text-white/35">After</span>
         {rows.map((r) => (
           <div key={r.label} className="contents">
             <span className="text-white/50">{r.label}</span>
-            <span className="min-w-0 break-words text-right tabular-nums text-white/70">{r.before}</span>
-            <span className="min-w-0 break-words text-right tabular-nums text-white">{r.after}</span>
+            <span className="min-w-0 break-words text-right tabular-nums text-white/70">
+              {r.before}
+            </span>
+            <span className="min-w-0 break-words text-right tabular-nums text-white">
+              {r.after}
+            </span>
           </div>
         ))}
       </div>

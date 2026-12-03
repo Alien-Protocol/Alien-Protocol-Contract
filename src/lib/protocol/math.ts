@@ -32,25 +32,16 @@ export function healthLabel(hf: number | "inf"): string {
   return "Liquidatable";
 }
 
-export function computeHf(
-  weightedLiqUsd: number,
-  debt: number,
-): number | "inf" {
+export function computeHf(weightedLiqUsd: number, debt: number): number | "inf" {
   if (debt <= 0) return "inf";
   return weightedLiqUsd / debt;
 }
 
-export function priceOf(
-  symbol: string,
-  prices: PriceData[],
-): PriceData | undefined {
+export function priceOf(symbol: string, prices: PriceData[]): PriceData | undefined {
   return prices.find((p) => p.symbol === symbol);
 }
 
-export function configOf(
-  symbol: string,
-  configs: AssetConfig[],
-): AssetConfig | undefined {
+export function configOf(symbol: string, configs: AssetConfig[]): AssetConfig | undefined {
   return configs.find((c) => c.symbol === symbol);
 }
 
@@ -73,10 +64,7 @@ export function holdingsToCollateral(
     });
 }
 
-export function weightedLiqUsd(
-  collateral: CollateralAsset[],
-  configs: AssetConfig[],
-): number {
+export function weightedLiqUsd(collateral: CollateralAsset[], configs: AssetConfig[]): number {
   return collateral.reduce((sum, c) => {
     const cfg = configOf(c.symbol, configs);
     const t = (cfg?.liquidationThresholdBps ?? 0) / BPS_DENOM;
@@ -133,11 +121,7 @@ export function isWithdrawalSafeCalc(
   configs: AssetConfig[],
 ): boolean {
   if (debtTotal <= 0) return true;
-  const next = holdingsToCollateral(
-    simulateWithdraw(holdings, symbol, amount),
-    prices,
-    configs,
-  );
+  const next = holdingsToCollateral(simulateWithdraw(holdings, symbol, amount), prices, configs);
   return collateralValueUsd(next) >= debtTotal * MIN_COLLATERAL_RATIO;
 }
 
@@ -156,10 +140,7 @@ export function ltvPct(collateralUsd: number, debt: number): number {
 
 export function accrueDebt(debt: Debt, nowSec: number): Debt {
   const dt = Math.max(0, nowSec - debt.lastAccrualAt);
-  const extra =
-    debt.principal *
-    (debt.interestRateBps / BPS_DENOM) *
-    (dt / SECONDS_PER_YEAR);
+  const extra = debt.principal * (debt.interestRateBps / BPS_DENOM) * (dt / SECONDS_PER_YEAR);
   const accruedInterest = debt.accruedInterest + extra;
   return {
     ...debt,
@@ -174,10 +155,7 @@ export function splitRepay(
   debt: Debt,
 ): { interestPaid: number; principalPaid: number } {
   const interestPaid = Math.min(amount, debt.accruedInterest);
-  const principalPaid = Math.min(
-    amount - interestPaid,
-    debt.principal,
-  );
+  const principalPaid = Math.min(amount - interestPaid, debt.principal);
   return { interestPaid, principalPaid };
 }
 

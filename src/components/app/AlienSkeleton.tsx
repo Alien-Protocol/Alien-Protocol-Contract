@@ -11,17 +11,21 @@ export function AlienSkeleton() {
         <div className="alien-skeleton-bar h-6 w-40" />
       </div>
       <div aria-hidden="true" className="grid gap-3 sm:grid-cols-3">
-        {[0, 1, 2].map(key => <div key={key} className="space-y-4 border border-white/15 bg-black/60 p-5">
-          <div className="alien-skeleton-bar h-2 w-24" />
-          <div className="alien-skeleton-bar h-6 w-28" />
-        </div>)}
+        {[0, 1, 2].map((key) => (
+          <div key={key} className="space-y-4 border border-white/15 bg-black/60 p-5">
+            <div className="alien-skeleton-bar h-2 w-24" />
+            <div className="alien-skeleton-bar h-6 w-28" />
+          </div>
+        ))}
       </div>
       <div aria-hidden="true" className="space-y-5 border border-white/15 bg-black/60 p-5">
-        {[0, 1, 2].map(key => <div key={key} className="flex items-center gap-4">
-          <div className="alien-skeleton-bar size-8 rounded-full" />
-          <div className="alien-skeleton-bar h-3 w-1/3" />
-          <div className="alien-skeleton-bar ml-auto h-3 w-1/6" />
-        </div>)}
+        {[0, 1, 2].map((key) => (
+          <div key={key} className="flex items-center gap-4">
+            <div className="alien-skeleton-bar size-8 rounded-full" />
+            <div className="alien-skeleton-bar h-3 w-1/3" />
+            <div className="alien-skeleton-bar ml-auto h-3 w-1/6" />
+          </div>
+        ))}
       </div>
     </div>
   );

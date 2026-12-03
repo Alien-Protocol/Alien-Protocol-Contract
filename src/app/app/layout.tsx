@@ -6,7 +6,9 @@ import type { ReactNode } from "react";
 export default function AppSectionLayout({ children }: { children: ReactNode }) {
   return (
     <AppProviders>
-      <AdminProvider><AppShell>{children}</AppShell></AdminProvider>
+      <AdminProvider>
+        <AppShell>{children}</AppShell>
+      </AdminProvider>
     </AppProviders>
   );
 }

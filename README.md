@@ -214,7 +214,7 @@ See the [initialization guide](docs/migration.md#deployment-and-initialization),
 
 ### 5. Start the frontend
 
-The original WebApp landing page and application now run here as a Next.js app. Pages, CSS, animations, components, and images were copied into `src/app`, `src/components`, and `public`; the source WebApp folder is unchanged.
+The original WebApp landing page and application now run here as a Next.js app. Its original fonts are bundled locally so builds do not depend on Google Fonts requests. Pages, CSS, animations, components, and images were copied into `src/app`, `src/components`, and `public`; the source WebApp folder is unchanged.
 
 ```bash
 npm install
@@ -246,7 +246,7 @@ npm run test:frontend
 npm run build
 ```
 
-Generated files live only in `src/contracts/generated/<contract>/`. Do not hand-edit them. The stable registry in `src/contracts/registry.ts` imports their clients; the server adapter in `src/lib/stellar/server/protocol.ts` derives method arguments and serialization from their specifications. The existing WebApp HTTP adapter supplies the same UI view models and wallet-signing flow. Snapshot wire types also derive from generated types.
+Generated files live only in `src/contracts/generated/<contract>/`. Local generation uses the same Stellar SDK generator as Caatinga, including its error-type and Buffer compatibility fixes. Do not hand-edit them. Next.js uses webpack with `.js` → TypeScript resolution so regenerated multi-file clients work without manual import edits. The stable registry in `src/contracts/registry.ts` imports their clients; the server adapter in `src/lib/stellar/server/protocol.ts` derives method arguments and serialization from their specifications. The existing WebApp HTTP adapter supplies the same UI view models and wallet-signing flow. Snapshot wire types also derive from generated types.
 
 Changes that preserve method signatures and behavior need no UI changes. Renaming a method, changing required arguments, or changing units/meaning still requires an adapter update; no generator can infer those product decisions. Integration tests check the methods and arguments used by the UI. Restart the development server after regeneration or deployment; rebuild before production use.
 

@@ -11,15 +11,27 @@ export function PauseBanner() {
   const pool = Object.entries(pause.pool)
     .filter(([, v]) => v)
     .map(([k]) => k);
-  return <ToastNotice message={vault.length || pool.length
-    ? `Protocol paused. ${vault.length ? `Vault: ${vault.join(", ")}. ` : ""}${pool.length ? `Pool: ${pool.join(", ")}.` : ""}`
-    : null} />;
+  return (
+    <ToastNotice
+      message={
+        vault.length || pool.length
+          ? `Protocol paused. ${vault.length ? `Vault: ${vault.join(", ")}. ` : ""}${pool.length ? `Pool: ${pool.join(", ")}.` : ""}`
+          : null
+      }
+    />
+  );
 }
 
 export function StaleOracleBanner() {
   const { prices, displayPrices = [] } = useProtocolState();
   const stale = [...prices, ...displayPrices].filter((p) => !p.fresh);
-  return <ToastNotice message={stale.length
-    ? `Stale feeds: ${stale.map(p => p.symbol).join(", ")}. Borrow against those assets is blocked.`
-    : null} />;
+  return (
+    <ToastNotice
+      message={
+        stale.length
+          ? `Stale feeds: ${stale.map((p) => p.symbol).join(", ")}. Borrow against those assets is blocked.`
+          : null
+      }
+    />
+  );
 }

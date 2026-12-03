@@ -51,11 +51,7 @@ export type EngineApi = {
   isLiquidatable(user: string): Promise<boolean>;
   calculateBonus(repayUsd: number): Promise<number>;
   calculatePartialRepayment(user: string): Promise<number>;
-  liquidate(
-    liquidator: string,
-    user: string,
-    repayUsd: number,
-  ): Promise<LiquidateTxResult>;
+  liquidate(liquidator: string, user: string, repayUsd: number): Promise<LiquidateTxResult>;
 };
 
 export type AdminApi = {

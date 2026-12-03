@@ -7,9 +7,14 @@ import { adoptConnectedUser } from "./mock/store";
 
 function demoClient() {
   const mock = createMockClient();
-  return { ...mock, setAccount(user: string | null) { if (user) adoptConnectedUser(user); },
+  return {
+    ...mock,
+    setAccount(user: string | null) {
+      if (user) adoptConnectedUser(user);
+    },
     vault: {
-      isWithdrawalSafe: (u: string, s: string, a: string) => mock.vault.isWithdrawalSafe(u, s, Number(a)),
+      isWithdrawalSafe: (u: string, s: string, a: string) =>
+        mock.vault.isWithdrawalSafe(u, s, Number(a)),
       deposit: (u: string, s: string, a: string) => mock.vault.deposit(u, s, Number(a)),
       withdraw: (u: string, s: string, a: string) => mock.vault.withdraw(u, s, Number(a)),
     },

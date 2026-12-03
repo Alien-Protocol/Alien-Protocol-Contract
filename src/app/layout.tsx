@@ -6,7 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Alien Protocol",
-  description: "Put tokenized real-world assets to work with Alien Protocol. Deposit collateral, borrow USDC, and supply liquidity on Stellar and Soroban.",
+  description:
+    "Put tokenized real-world assets to work with Alien Protocol. Deposit collateral, borrow USDC, and supply liquidity on Stellar and Soroban.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -32,10 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className="antialiased"
-        suppressHydrationWarning
-      >
+      <body className="antialiased" suppressHydrationWarning>
         {children}
         <Toaster
           theme="dark"

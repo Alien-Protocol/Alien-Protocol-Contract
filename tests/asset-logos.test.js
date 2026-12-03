@@ -15,7 +15,9 @@ test("RWA logos are keyed by contract ID, even when symbols repeat", async () =>
   process.env.ASSET_COINGECKO_IDS = JSON.stringify({ [first]: "cetes" });
   const request = spyOn(globalThis, "fetch").mockResolvedValue({
     ok: true,
-    json: async () => [{ id: "cetes", symbol: "cetes", image: "https://assets.coingecko.com/cetes.png" }],
+    json: async () => [
+      { id: "cetes", symbol: "cetes", image: "https://assets.coingecko.com/cetes.png" },
+    ],
   });
   try {
     const logos = await fetchCoingeckoLogos();

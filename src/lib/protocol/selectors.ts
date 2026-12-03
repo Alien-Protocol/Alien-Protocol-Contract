@@ -9,19 +9,14 @@ import {
 import type { Position, ProtocolSnapshot } from "@/lib/protocol/types";
 import { collateralQuote } from "./display-prices";
 
-export function derivePosition(
-  user: string,
-  snapshot: ProtocolSnapshot,
-): Position {
+export function derivePosition(user: string, snapshot: ProtocolSnapshot): Position {
   const holdings = snapshot.holdings[user] ?? {};
-  const collateral = holdingsToCollateral(
-    holdings,
-    snapshot.prices,
-    snapshot.assets,
-  );
+  const collateral = holdingsToCollateral(holdings, snapshot.prices, snapshot.assets);
   const value = collateralValueUsd(collateral);
   const debtAmount = snapshot.debts[user]?.total ?? 0;
-  const debtPrice = snapshot.prices.find(price => price.symbol === snapshot.pool.borrowAsset && price.fresh)?.price;
+  const debtPrice = snapshot.prices.find(
+    (price) => price.symbol === snapshot.pool.borrowAsset && price.fresh,
+  )?.price;
   const debt = debtAmount === 0 ? 0 : debtPrice == null ? Number.NaN : debtAmount * debtPrice;
   const weighted = weightedLiqUsd(collateral, snapshot.assets);
   return {
@@ -30,25 +25,32 @@ export function derivePosition(
     collateralValueUsd: value,
     healthFactor: computeHf(weighted, debt),
     maxLtvBps: blendedBps(collateral, snapshot.assets, "maxLtvBps"),
-    liquidationThresholdBps: blendedBps(
-      collateral,
-      snapshot.assets,
-      "liquidationThresholdBps",
-    ),
+    liquidationThresholdBps: blendedBps(collateral, snapshot.assets, "liquidationThresholdBps"),
   };
 }
 
 export function collateralDisplay(position: Position, snapshot: ProtocolSnapshot) {
   const vaultValue = snapshot.vaultRisk?.[position.user]?.collateralUsd;
-  const holdings = position.collateral.map(holding => {
+  const holdings = position.collateral.map((holding) => {
     const quote = collateralQuote(snapshot, holding.asset);
-    return { ...holding, valueUsd: quote ? holding.amount * quote.price.price : null,
-      cached: quote?.cached ?? false, price: quote?.price };
+    return {
+      ...holding,
+      valueUsd: quote ? holding.amount * quote.price.price : null,
+      cached: quote?.cached ?? false,
+      price: quote?.price,
+    };
   });
-  const estimate = holdings.reduce<number | null>((total, holding) =>
-    total === null || holding.valueUsd === null ? null : total + holding.valueUsd, 0);
-  return { holdings, totalUsd: vaultValue ?? estimate, cached: holdings.some(holding => holding.cached),
-    estimated: vaultValue == null && holdings.length > 0 && estimate !== null };
+  const estimate = holdings.reduce<number | null>(
+    (total, holding) =>
+      total === null || holding.valueUsd === null ? null : total + holding.valueUsd,
+    0,
+  );
+  return {
+    holdings,
+    totalUsd: vaultValue ?? estimate,
+    cached: holdings.some((holding) => holding.cached),
+    estimated: vaultValue == null && holdings.length > 0 && estimate !== null,
+  };
 }
 
 export function listUsers(snapshot: ProtocolSnapshot): string[] {

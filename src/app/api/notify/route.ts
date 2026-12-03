@@ -14,7 +14,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
 
-    // ── 1. Save to Google Sheets ──────────────────────────────────────────
     const sheetsRes = await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -25,7 +24,6 @@ export async function POST(req: NextRequest) {
 
     if (!resend) throw new Error("Email provider is not configured");
 
-    // ── 2. Send confirmation email to the SUBSCRIBER ──────────────────────
     await resend.emails.send({
       from: "Alien Protocol <hello@alien-protocol.xyz>",
       to: email,
@@ -65,7 +63,6 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ success: true });
-
   } catch (err) {
     console.error("Notify error:", err);
     return NextResponse.json({ error: "Failed to process" }, { status: 500 });

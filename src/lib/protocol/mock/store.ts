@@ -1,11 +1,7 @@
 "use client";
 
 import { ADDRESSES } from "@/lib/protocol/constants";
-import {
-  holdingsToCollateral,
-  collateralValueUsd,
-  utilizationBps,
-} from "@/lib/protocol/math";
+import { holdingsToCollateral, collateralValueUsd, utilizationBps } from "@/lib/protocol/math";
 import { createSeed } from "@/lib/protocol/mock/seed";
 import { derivePosition as positionFromSnapshot, listUsers } from "@/lib/protocol/selectors";
 import type { Position, ProtocolSnapshot } from "@/lib/protocol/types";
@@ -30,9 +26,7 @@ export function subscribe(listener: () => void): () => void {
   };
 }
 
-export function setState(
-  patch: Partial<ProtocolState> | ((s: ProtocolState) => ProtocolState),
-) {
+export function setState(patch: Partial<ProtocolState> | ((s: ProtocolState) => ProtocolState)) {
   state = typeof patch === "function" ? patch(state) : { ...state, ...patch };
   emit();
 }
@@ -91,9 +85,7 @@ export function refreshPoolDerived(s: ProtocolState): ProtocolState {
 }
 
 function allUsersFrom(s: ProtocolState): string[] {
-  return [
-    ...new Set([...Object.keys(s.holdings), ...Object.keys(s.debts), ADDRESSES.you]),
-  ];
+  return [...new Set([...Object.keys(s.holdings), ...Object.keys(s.debts), ADDRESSES.you])];
 }
 
 export function pushEvent(

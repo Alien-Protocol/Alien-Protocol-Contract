@@ -3,10 +3,7 @@ export function truncateAddress(address: string, lead = 4, tail = 4): string {
   return `${address.slice(0, lead)}…${address.slice(-tail)}`;
 }
 
-export function formatUsd(
-  value: number,
-  opts: { compact?: boolean } = {},
-): string {
+export function formatUsd(value: number, opts: { compact?: boolean } = {}): string {
   const { compact = false } = opts;
   if (compact && Math.abs(value) >= 1_000_000) {
     return `$${(value / 1_000_000).toLocaleString("en-US", {

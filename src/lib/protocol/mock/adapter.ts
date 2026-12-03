@@ -145,16 +145,7 @@ export const vault = {
       }
       const s = getState();
       const debt = s.debts[user]?.total ?? 0;
-      if (
-        !isWithdrawalSafeCalc(
-          s.holdings[user] ?? {},
-          symbol,
-          amount,
-          debt,
-          s.prices,
-          s.assets,
-        )
-      ) {
+      if (!isWithdrawalSafeCalc(s.holdings[user] ?? {}, symbol, amount, debt, s.prices, s.assets)) {
         throw new ProtocolError("Below min collateral ratio");
       }
       setState((st) => ({
@@ -310,11 +301,7 @@ export const pool = {
       if (stale || (usdc && !usdc.fresh)) {
         throw new ProtocolError("Oracle feed stale");
       }
-      const limit = borrowLimitRemaining(
-        pos.collateral,
-        s.assets,
-        s.debts[user]?.total ?? 0,
-      );
+      const limit = borrowLimitRemaining(pos.collateral, s.assets, s.debts[user]?.total ?? 0);
       if (amount > limit + 1e-6) {
         throw new ProtocolError("Exceeds borrow limit");
       }
@@ -399,11 +386,7 @@ export const pool = {
     return run(() => {
       const s = getState();
       const pos = derivePosition(user, s);
-      return borrowLimitRemaining(
-        pos.collateral,
-        s.assets,
-        s.debts[user]?.total ?? 0,
-      );
+      return borrowLimitRemaining(pos.collateral, s.assets, s.debts[user]?.total ?? 0);
     });
   },
 
@@ -483,20 +466,12 @@ export const engine = {
         pos.collateralValueUsd > 0
           ? weightedLiqUsd(pos.collateral, s.assets) / pos.collateralValueUsd
           : 0;
-      const needed = repayToTargetHf(
-        pos.collateralValueUsd,
-        thresh,
-        debt,
-      );
+      const needed = repayToTargetHf(pos.collateralValueUsd, thresh, debt);
       return Math.min(needed, closeFactorMax(debt));
     });
   },
 
-  liquidate(
-    liquidator: string,
-    user: string,
-    repayUsd: number,
-  ): Promise<LiquidateTxResult> {
+  liquidate(liquidator: string, user: string, repayUsd: number): Promise<LiquidateTxResult> {
     return run(() => {
       requireVaultOp("liquidation");
       requireAmount(repayUsd);
@@ -592,9 +567,7 @@ export const admin = {
   setAssetSupported(symbol: string, supported: boolean) {
     setState((s) => ({
       ...s,
-      assets: s.assets.map((a) =>
-        a.symbol === symbol ? { ...a, supported } : a,
-      ),
+      assets: s.assets.map((a) => (a.symbol === symbol ? { ...a, supported } : a)),
     }));
     if (supported) {
       emit("AssetAdded", "vault", { asset: symbol });
@@ -604,13 +577,16 @@ export const admin = {
 
   updateAssetConfig(
     symbol: string,
-    patch: Partial<Pick<AssetConfig, "tokenDecimals" | "maxLtvBps" | "liquidationThresholdBps" | "oraclePriceDecimals">>,
+    patch: Partial<
+      Pick<
+        AssetConfig,
+        "tokenDecimals" | "maxLtvBps" | "liquidationThresholdBps" | "oraclePriceDecimals"
+      >
+    >,
   ) {
     setState((s) => ({
       ...s,
-      assets: s.assets.map((a) =>
-        a.symbol === symbol ? { ...a, ...patch } : a,
-      ),
+      assets: s.assets.map((a) => (a.symbol === symbol ? { ...a, ...patch } : a)),
     }));
     return Promise.resolve();
   },

@@ -5,11 +5,7 @@ import { protocol } from "@/lib/protocol";
 import type { ProtocolSnapshot } from "@/lib/protocol/types";
 
 export function useProtocolState(): ProtocolSnapshot {
-  return useSyncExternalStore(
-    protocol.subscribe,
-    protocol.getSnapshot,
-    protocol.getSnapshot,
-  );
+  return useSyncExternalStore(protocol.subscribe, protocol.getSnapshot, protocol.getSnapshot);
 }
 
 export function useProtocolSelector<T>(selector: (s: ProtocolSnapshot) => T): T {
