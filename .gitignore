@@ -10,3 +10,4 @@ dist
 # Original local checkout retained as a migration backup.
 /Alien-Protocol/
 **/test_snapshots/
+Alien-Protocol
