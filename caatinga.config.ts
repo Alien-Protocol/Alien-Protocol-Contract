@@ -41,13 +41,14 @@ export default defineConfig({
     },
   },
   frontend: {
+    // Caatinga 3.x uses this schema label for frontend binding output, including Next.js.
     framework: "vite-react",
-    // Written on `ctg deploy` / `ctg sync-env`; read by src/network.ts.
+    // Written on deploy/sync-env; consumed by the Next.js deployment adapter.
     envFile: ".env.local",
     env: {
-      network: "VITE_CAATINGA_NETWORK",
-      rpcUrl: "VITE_CAATINGA_RPC_URL",
-      networkPassphrase: "VITE_CAATINGA_NETWORK_PASSPHRASE",
+      network: "NEXT_PUBLIC_CAATINGA_NETWORK",
+      rpcUrl: "NEXT_PUBLIC_CAATINGA_RPC_URL",
+      networkPassphrase: "NEXT_PUBLIC_CAATINGA_NETWORK_PASSPHRASE",
     },
     bindingsOutput: "./src/contracts/generated",
   },

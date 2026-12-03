@@ -214,23 +214,50 @@ See the [initialization guide](docs/migration.md#deployment-and-initialization),
 
 ### 5. Start the frontend
 
-Generate frontend clients from the local contracts without deploying:
+The original WebApp landing page and application now run here as a Next.js app. Pages, CSS, animations, components, and images were copied into `src/app`, `src/components`, and `public`; the source WebApp folder is unchanged.
 
 ```bash
-npm run contracts:generate
-```
-
-This builds all five WASMs and writes their typed clients, argument types, errors, and embedded contract specifications to `src/contracts/generated/<contract>/src/index.ts`. Regenerate after changing Rust contract interfaces. `src/contracts/protocol.ts` registers these clients for the React UI; contract addresses still come from `caatinga.artifacts.json`. Deployment-based generation remains available with `npm run caatinga:generate`.
-
-```bash
+npm install
 npm run dev
-
-# Production build and local preview
-npm run build
-npm run preview
 ```
 
-The React/Vite frontend displays the five protocol contracts, their recorded deployment addresses, and wallet connection. The UI supports collateral deposits and withdrawals, liquidity supply and withdrawal, borrowing, repayment, and wallet balance reads. It uses generated TypeScript bindings for protocol contracts, loads external token specifications at runtime, and reads token decimals before encoding amounts. Deploy and initialize the contracts, then rebuild the frontend to include the recorded addresses. The initialization template's counter contract and interface have been removed.
+Open **http://localhost:3000** for the landing page, or **http://localhost:3000/app** for the dashboard. The app includes markets, vault, lending, borrowing, liquidation, activity, analytics, and administration routes.
+
+For a visual demo without deployed contracts:
+
+```bash
+NEXT_PUBLIC_DATA_SOURCE=mock npm run dev
+```
+
+Mock mode uses demo balances and does not submit real contract transactions. For live mode, use `http` (the default), deploy and initialize the protocol, and connect a wallet on the selected Stellar network. The server resolves addresses from `caatinga.artifacts.json`; `.env.local` may override individual contract IDs for an existing deployment with a matching ABI. Copy `.env.example` for optional settings. Credentials from the original WebApp were not copied.
+
+### Regenerating contracts without rewriting the UI
+
+```bash
+# Generate from freshly built local WASMs, without a deployment:
+npm run contracts:generate
+
+# Or generate from contracts recorded by Caatinga on testnet:
+npm run caatinga:generate
+
+# Check the integration after regeneration (frontend tests require Bun):
+npm run typecheck
+npm run test:frontend
+npm run build
+```
+
+Generated files live only in `src/contracts/generated/<contract>/`. Do not hand-edit them. The stable registry in `src/contracts/registry.ts` imports their clients; the server adapter in `src/lib/stellar/server/protocol.ts` derives method arguments and serialization from their specifications. The existing WebApp HTTP adapter supplies the same UI view models and wallet-signing flow. Snapshot wire types also derive from generated types.
+
+Changes that preserve method signatures and behavior need no UI changes. Renaming a method, changing required arguments, or changing units/meaning still requires an adapter update; no generator can infer those product decisions. Integration tests check the methods and arguments used by the UI. Restart the development server after regeneration or deployment; rebuild before production use.
+
+Production preview:
+
+```bash
+npm run build
+npm run start
+```
+
+Optional features retain their original service requirements: set `DATABASE_URL` and run `npm run db:migrate` for persistent history; set `GOOGLE_SCRIPT_URL` and `RESEND_API_KEY` for waitlist subscriptions. Without those settings, the site still renders, but those services are unavailable. No emails or transactions are sent during local validation.
 
 ## 🧪 Quality checks
 
@@ -283,7 +310,7 @@ Alien_Protocol/
 │   ├── migration.md          # Migration and initialization notes
 │   └── oracle-sources.md     # Feed configuration and freshness
 ├── fuzz/                     # Standalone fuzz workspace
-├── src/                      # React overview and wallet integration
+├── src/                      # Next.js WebApp, API adapters, generated clients
 ├── caatinga.config.ts         # Build, deployment, and bindings configuration
 ├── caatinga.artifacts.json    # Caatinga deployment records
 ├── Cargo.toml                # Protocol Rust workspace

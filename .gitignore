@@ -11,3 +11,7 @@ dist
 /Alien-Protocol/
 **/test_snapshots/
 Alien-Protocol
+# Next.js build output
+.next/
+next-env.d.ts
+*.tsbuildinfo
