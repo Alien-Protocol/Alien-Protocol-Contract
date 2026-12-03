@@ -172,92 +172,60 @@ stellar --version
 npm run doctor
 ```
 
-### 2. Build with Caatinga
+### 2. Build and test
 
 ```bash
-# Build all five protocol contracts
 npm run contracts:build
-
-# Or build one contract
-npx ctg build collateral-vault
-```
-
-Caatinga uses the root Cargo workspace and writes WASMs to `target/wasm32v1-none/release/`. The original Soroban SDK 23 dependencies, Cargo lockfile, and release profiles are preserved.
-
-### 3. Run the tests
-
-```bash
 npm test
 npm run contracts:test:wasm
 ```
 
-`npm test` first builds the collateral-vault WASM needed by the upgrade and deployment-factory tests, then tests all six workspace crates. The WASM command builds the contracts through Caatinga and runs the settlement integration suite against their compiled artifacts.
+### 3. Deploy to testnet
 
-### 4. Deploy to testnet
-
-Use your local Stellar CLI identity alias in place of `alice`:
+Use your funded Stellar CLI identity in place of `admin`:
 
 ```bash
-CAATINGA_SOURCE=alice npm run caatinga:deploy
+STELLAR_RPC_URL=https://soroban-testnet.stellar.org \
+STELLAR_NETWORK_PASSPHRASE='Test SDF Network ; September 2015' \
+CAATINGA_SOURCE=admin npm run caatinga:deploy
 npm run contracts:status
 ```
 
-The four protocol constructors bind their initializer to the signing identity's public address through `${source.address}`. The factory has no constructor arguments. Deployment generates TypeScript bindings automatically; if generation fails, retry with:
+Deployment generates bindings but **does not initialize the protocol**. Follow the [initialization guide](docs/migration.md#deployment-and-initialization) before lending.
+
+### 4. Run the frontend
+
+Configure contract addresses in `.env` using `.env.example` as a reference, then run:
 
 ```bash
-npm run caatinga:generate
-```
-
-**Deployment does not initialize the lending protocol.** Initialize the oracle, vault, pool, and liquidation engine with the appropriate token addresses, provider mappings, freshness threshold, and interest rate. Configure collateral assets and feeds before using lending flows. These settings are not supplied by this repository, so automatic initialization hooks are not configured and `ctg wire` alone will not initialize the protocol.
-
-See the [initialization guide](docs/migration.md#deployment-and-initialization), [operations guide](docs/arch.md), and [oracle source configuration](docs/oracle-sources.md).
-
-### 5. Start the frontend
-
-The original WebApp landing page and application now run here as a Next.js app. Its original fonts are bundled locally so builds do not depend on Google Fonts requests. Pages, CSS, animations, components, and images were copied into `src/app`, `src/components`, and `public`; the source WebApp folder is unchanged.
-
-```bash
-npm install
 npm run dev
 ```
 
-Open **http://localhost:3000** for the landing page, or **http://localhost:3000/app** for the dashboard. The app includes markets, vault, lending, borrowing, liquidation, activity, analytics, and administration routes.
+Open [localhost:3000](http://localhost:3000) or the [dashboard](http://localhost:3000/app). The frontend reads contract addresses only from environment settings, with no JSON fallback.
 
-For a visual demo without deployed contracts:
+For demo data without transactions: `NEXT_PUBLIC_DATA_SOURCE=mock npm run dev`.
 
-```bash
-NEXT_PUBLIC_DATA_SOURCE=mock npm run dev
-```
-
-Mock mode uses demo balances and does not submit real contract transactions. For live mode, use `http` (the default), deploy and initialize the protocol, and connect a wallet on the selected Stellar network. The server resolves addresses from `caatinga.artifacts.json`; `.env.local` may override individual contract IDs for an existing deployment with a matching ABI. Copy `.env.example` for optional settings. Credentials from the original WebApp were not copied.
-
-### Regenerating contracts without rewriting the UI
+### 5. Regenerate bindings
 
 ```bash
-# Generate from freshly built local WASMs, without a deployment:
-npm run contracts:generate
-
-# Or generate from contracts recorded by Caatinga on testnet:
+npm run contracts:generate  # From local contracts
+# Or, from deployments recorded in caatinga.artifacts.json:
 npm run caatinga:generate
 
-# Check the integration after regeneration (frontend tests require Bun):
 npm run typecheck
-npm run test:frontend
-npm run build
+npm run test:frontend       # Requires Bun
 ```
 
-Generated files live only in `src/contracts/generated/<contract>/`. Local generation uses the same Stellar SDK generator as Caatinga, including its error-type and Buffer compatibility fixes. Do not hand-edit them. Next.js uses webpack with `.js` → TypeScript resolution so regenerated multi-file clients work without manual import edits. The stable registry in `src/contracts/registry.ts` imports their clients; the server adapter in `src/lib/stellar/server/protocol.ts` derives method arguments and serialization from their specifications. The existing WebApp HTTP adapter supplies the same UI view models and wallet-signing flow. Snapshot wire types also derive from generated types.
+Keep `.env` addresses aligned with the deployment used for generation. Do not hand-edit `src/contracts/generated/`. Compatible changes need no UI edits; changed methods or arguments may require adapter updates. Restart the app after regeneration.
 
-Changes that preserve method signatures and behavior need no UI changes. Renaming a method, changing required arguments, or changing units/meaning still requires an adapter update; no generator can infer those product decisions. Integration tests check the methods and arguments used by the UI. Restart the development server after regeneration or deployment; rebuild before production use.
-
-Production preview:
+For production:
 
 ```bash
 npm run build
 npm run start
 ```
 
-Optional features retain their original service requirements: set `DATABASE_URL` and run `npm run db:migrate` for persistent history; set `GOOGLE_SCRIPT_URL` and `RESEND_API_KEY` for waitlist subscriptions. Without those settings, the site still renders, but those services are unavailable. No emails or transactions are sent during local validation.
+Optional services: configure `DATABASE_URL` and run `npm run db:migrate` for persistent history; configure `GOOGLE_SCRIPT_URL` and `RESEND_API_KEY` for waitlist subscriptions.
 
 ## 🧪 Quality checks
 
