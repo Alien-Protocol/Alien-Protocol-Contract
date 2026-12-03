@@ -1,0 +1,10 @@
+{
+  "project": "Alien-Protocol-Contract",
+  "networks": {
+    "testnet": {
+      "contracts": {},
+      "dependencyGraph": {}
+    }
+  },
+  "version": 2
+}
