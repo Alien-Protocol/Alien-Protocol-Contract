@@ -1,0 +1,91 @@
+pub use shared::{AssetConfig, CollateralAsset, Position};
+use soroban_sdk::{contracttype, Address};
+
+/// Identifies which operation category to pause or unpause.
+/// Each variant maps to a single bit in the pause bitmask stored in persistent
+/// storage, making the system compact and extensible for future operations.
+#[contracttype]
+#[derive(Clone, Debug, PartialEq, Eq, Copy)]
+pub enum PauseFlag {
+    Deposit,
+    Borrow,
+    Withdraw,
+    Liquidation,
+    Recovery,
+}
+
+impl PauseFlag {
+    /// Returns the bit mask for this pause flag.
+    pub fn bit(&self) -> u32 {
+        match self {
+            PauseFlag::Deposit => 1 << 0,
+            PauseFlag::Borrow => 1 << 1,
+            PauseFlag::Withdraw => 1 << 2,
+            PauseFlag::Liquidation => 1 << 3,
+            PauseFlag::Recovery => 1 << 4,
+        }
+    }
+}
+
+/// Returns a human-readable symbol for a pause flag (used in events).
+pub fn pause_flag_symbol(env: &soroban_sdk::Env, flag: &PauseFlag) -> soroban_sdk::Symbol {
+    match flag {
+        PauseFlag::Deposit => soroban_sdk::Symbol::new(env, "deposit"),
+        PauseFlag::Borrow => soroban_sdk::Symbol::new(env, "borrow"),
+        PauseFlag::Withdraw => soroban_sdk::Symbol::new(env, "withdraw"),
+        PauseFlag::Liquidation => soroban_sdk::Symbol::new(env, "liquidation"),
+        PauseFlag::Recovery => soroban_sdk::Symbol::new(env, "recovery"),
+    }
+}
+
+/// Storage keys for persistent contract state.
+///
+/// Each external dependency has exactly one canonical key:
+/// - `Admin` — contract administrator
+/// - `LendingPool` — lending pool / debt source
+/// - `Oracle` — price oracle adapter
+/// - `LiquidationEngine` — authorized liquidation engine
+/// - `Paused` — circuit-breaker flag
+#[contracttype]
+#[derive(Clone, Debug, PartialEq)]
+pub enum DataKey {
+    /// Admin address key
+    Admin,
+    /// Canonical lending pool address
+    LendingPool,
+    /// Supported asset key: stores whether a specific asset is supported
+    SupportedAsset(Address),
+    /// Asset configuration for a specific supported asset
+    AssetConfig(Address),
+    /// List of all supported assets
+    SupportedAssets,
+    /// Position key: stores balance for a user's position in an asset
+    Position(Address, Address),
+    /// Position index key: tracks all users with active positions
+    PositionIndex,
+    PositionCount,
+    PositionSlot(u32),
+    UserSlot(Address),
+    AssetHolders(Address),
+    IndexCursor,
+    PendingUpgrade,
+    /// Tracks which assets a user has ever deposited into
+    UserAssets(Address),
+    /// Oracle adapter address
+    Oracle,
+    /// Liquidation engine address
+    LiquidationEngine,
+    /// Contract version key
+    ContractVersion,
+    /// Storage schema version key
+    StorageSchemaVersion,
+    /// Bitmask of paused operations (granular pause)
+    PauseMask,
+}
+
+/// Price data returned by the oracle adapter. This is deliberately the same
+/// three-field type exposed by `shared` (and the oracle adapter) so the vault
+/// can decode `get_price` / `get_price_or_fail` results from the real oracle
+/// contract. The vault does not persist `PriceData`; it only consumes it from
+/// the oracle client.
+pub use shared::PriceData;

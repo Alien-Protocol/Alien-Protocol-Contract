@@ -1,0 +1,12 @@
+node_modules
+.artifacts
+target
+
+.env
+.env.*
+!.env.example
+dist
+
+# Original local checkout retained as a migration backup.
+/Alien-Protocol/
+**/test_snapshots/
