@@ -74,3 +74,16 @@ npm run typecheck
 ```
 
 Frontend tests disable automatic `.env` loading so tests do not access a configured database. Generated source from local WASMs intentionally loses its on-chain provenance marker; use `ctg generate` for fresh deployment-bound markers. See the [friction log](friction-log.md) and [submission checklist](submission.md).
+
+## Initialization settings
+
+| Contract | Settings after admin |
+| --- | --- |
+| Oracle | Freshness threshold and named providers |
+| Vault | Pool, oracle, and liquidation engine |
+| Pool | Vault, oracle, seven-decimal borrow token, and interest rate |
+| Liquidation engine | Vault, pool, and oracle |
+
+Per-asset feeds and collateral risk parameters are separate configuration steps; see [oracle sources](oracle-sources.md).
+
+Root artifacts preserve the application deployment and its history. The rehearsal artifacts record fresh instances. Their oracle hashes differ because the historical application oracle is not byte-identical to the current local build. Keep each deployment's recorded hash intact.

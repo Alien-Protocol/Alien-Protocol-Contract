@@ -15,7 +15,7 @@ exclude = ["Alien-Protocol", "contracts/alien_protocol", "fuzz"]
 version = "0.1.0"
 authors = ["Alien Protocol Contributors"]
 repository = "https://github.com/Alien-Protocol/Alien_Protocol"
-license = "MIT"
+license = "Apache-2.0"
 description = "Alien Protocol Smart Contracts"
 
 [workspace.dependencies]

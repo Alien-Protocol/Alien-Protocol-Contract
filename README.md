@@ -11,7 +11,7 @@
   Deposit tokenized real-world assets, access on-chain liquidity, and manage risk through a modular smart-contract architecture.
 </p>
 
-<p align="center">
+<!-- <p align="center">
   <a href="https://github.com/Alien-Protocol/Alien_Protocol/commits/main">
     <img alt="Last commit" src="https://img.shields.io/github/last-commit/Alien-Protocol/Alien_Protocol?branch=main&style=for-the-badge" />
   </a>
@@ -19,21 +19,23 @@
     <img alt="Open issues" src="https://img.shields.io/github/issues/Alien-Protocol/Alien_Protocol?style=for-the-badge" />
   </a>
   <a href="LICENSE">
-    <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge" />
+    <img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" />
   </a>
-</p>
+</p> -->
 
 <p align="center">
   <img alt="Rust 2021" src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" />
   <img alt="Soroban SDK 23" src="https://img.shields.io/badge/Soroban%20SDK-23-7C3AED?style=flat-square&logo=stellar&logoColor=white" />
   <a href="caatinga.config.ts"><img alt="Caatinga 3.14.1" src="https://img.shields.io/badge/Caatinga-3.14.1-28734F?style=flat-square" /></a>
-  <img alt="Status: Local validation passed" src="https://img.shields.io/badge/Status-Local%20validation%20passed-22C55E?style=flat-square" />
+  <a href="https://stellar.expert/explorer/testnet/contract/CC4JKWPOQSNMYPQMUS5YERHLMQNFNAYLR6GMYHQVD5KEOJ3WOPXJGBT5"><img alt="Network: Stellar Testnet" src="https://img.shields.io/badge/network-Stellar%20Testnet-blue" /></a>
+  <a href="https://github.com/Alien-Protocol/Alien_Protocol/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
   <img alt="Contributions welcome" src="https://img.shields.io/badge/Contributions-Welcome-22C55E?style=flat-square" />
 </p>
 
 <p align="center">
   <a href="#-about">About</a> •
   <a href="#-architecture">Architecture</a> •
+  <a href="#-how-each-contract-works">Contracts</a> •
   <a href="docs/contract.md">Contract walkthrough</a> •
   <a href="#-getting-started">Getting started</a> •
   <a href="#test-coverage">Test coverage</a> •
@@ -90,30 +92,131 @@ flowchart LR
 
 The workspace contains five deployable contracts and one shared library. All are included in the local test suite.
 
-| Component | Responsibility | Status |
-| --- | --- | :---: |
-| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Tests passed |
-| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Tests passed |
-| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Tests passed |
-| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Tests passed |
-| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Tests passed |
-| [`shared`](contracts/shared) | Shared protocol types, errors, constants, and math | 🟢 Tests passed |
+| Component | Responsibility | Status | Contract address |
+| --- | --- | :---: | :---:
+| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Deployed | [CC4JKW…XJGBT5](https://stellar.expert/explorer/testnet/contract/CC4JKWPOQSNMYPQMUS5YERHLMQNFNAYLR6GMYHQVD5KEOJ3WOPXJGBT5) |
+| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Deployed | [CBTU75…CCYWMS](https://stellar.expert/explorer/testnet/contract/CBTU75D5CP5QMUNEFNWMELOSK5XEFAG7JQT3OUTUTCBQCDIPJPCCYWMS) |
+| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Deployed | [CAIGCO…M4R35](https://stellar.expert/explorer/testnet/contract/CAIGCOPKADGVBJISTVQRXSTKY74LLUIFPID5CHDHOT4QHUCL3NWM4R35) |
+| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Deployed | [CAROBY…USAZG](https://stellar.expert/explorer/testnet/contract/CAROBYX72CRA2SYRKEL6TQANOJ5VYGJTWK7C6PESCEKVY3M5NLTUSAZG) |
+| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Deployed | [CBIZ…RINHU](https://stellar.expert/explorer/testnet/contract/CBIZZJCCZKYIZX5IDGYNTETVKWYSKRO4JFLGCLPSO2EZVNQHZFFRINHU) |
 
-### Follow a borrowing limit across three contracts
+## 🧩 How each contract works
+
+Each contract owns one job. Diagrams below show the flow inside each.
+
+### 1. Collateral Vault
+
+Holds collateral tokens and enforces risk rules. Withdrawals pass a health check.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "fontFamily": "Inter, ui-sans-serif, system-ui", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
 flowchart LR
-    App[App] -->|calculate_limit| Pool[Lending pool]
-    Pool -->|get_collateral_value| Vault[Collateral vault]
-    Vault -->|get_price_or_fail| Oracle[Oracle adapter]
-    Oracle -->|CETES quote| RedStone
-    Oracle -->|USDC or EURC quote| Reflector
-    Engine[Liquidation engine] -->|price collateral| Oracle
-    Engine -->|repay debt| Pool
-    Engine -->|seize collateral| Vault
+    User([User]) v1@-->|deposit| Vault[Collateral Vault]
+    Vault v2@-->|withdraw: fresh price needed| Oracle[Oracle Adapter]
+    Oracle v3@-->|price| Vault
+    Vault v4@-->|tokens out, only if position stays healthy| User
+
+    classDef user fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
+    classDef vault fill:#7C3AED,stroke:#C4B5FD,stroke-width:2px,color:#FFFFFF
+    classDef oracle fill:#D97706,stroke:#FDE68A,stroke-width:2px,color:#FFFFFF
+    classDef flow stroke-dasharray: 8\,5,stroke-dashoffset: 600,animation: dash 30s linear infinite
+
+    class User user
+    class Vault vault
+    class Oracle oracle
+    class v1,v2,v3,v4 flow
 ```
 
-A missing or expired price prevents the contract from approving new borrowing against that collateral. During liquidation, repayment and collateral seizure occur in one transaction. If the final payment fails, the collateral movements roll back. The integration suite exercises both outcomes. [Architecture and trust boundaries](docs/arch.md) · [Settlement tests](contracts/liquidation-engine/src/tests/test_engine_integration.rs)
+Key entries: `deposit` · `withdraw` · `get_position` · `seize_batch`
+
+### 2. Lending Pool
+
+Holds USDC liquidity, tracks lender shares, and records borrower debt with linear APR.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "fontFamily": "Inter, ui-sans-serif, system-ui", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
+flowchart LR
+    Lender([Lender]) p1@-->|supply| Pool[Lending Pool]
+    Borrower([Borrower]) p2@-->|borrow| Pool
+    Pool p3@-->|health check| Vault[Collateral Vault]
+    Vault p4@-->|limit / health| Pool
+    Pool p5@-->|USDC out| Borrower
+    Borrower p6@-->|repay, interest first| Pool
+    Lender p7@-->|withdraw shares| Pool
+
+    classDef user fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
+    classDef pool fill:#2563EB,stroke:#93C5FD,stroke-width:2px,color:#FFFFFF
+    classDef vault fill:#7C3AED,stroke:#C4B5FD,stroke-width:2px,color:#FFFFFF
+    classDef flow stroke-dasharray: 8\,5,stroke-dashoffset: 600,animation: dash 30s linear infinite
+
+    class Lender,Borrower user
+    class Pool pool
+    class Vault vault
+    class p1,p2,p3,p4,p5,p6,p7 flow
+```
+
+Key entries: `supply` · `withdraw_liquidity` · `borrow` · `repay` · `get_user_debt`
+
+### 3. Oracle Adapter
+
+Fetches a fresh price per asset from RedStone or Reflector, with fallback ordering. Reads fail closed on staleness.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "fontFamily": "Inter, ui-sans-serif, system-ui", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
+flowchart LR
+    Caller([Caller]) o1@-->|get_price_or_fail| OA[Oracle Adapter]
+    OA o2@-->|1st| RS[RedStone]
+    OA o3@-->|2nd fallback| RF[Reflector]
+    RS o4@-->|price + timestamp| OA
+    RF o5@-->|price + timestamp| OA
+    OA o6@-->|scaled price| Caller
+    OA o7@-->|stale / missing: error| X[Fail closed]
+
+    classDef caller fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
+    classDef oracle fill:#D97706,stroke:#FDE68A,stroke-width:2px,color:#FFFFFF
+    classDef feed fill:#0EA5E9,stroke:#BAE6FD,stroke-width:2px,color:#FFFFFF
+    classDef fail fill:#DC2626,stroke:#FCA5A5,stroke-width:2px,color:#FFFFFF
+    classDef flow stroke-dasharray: 8\,5,stroke-dashoffset: 600,animation: dash 30s linear infinite
+
+    class Caller caller
+    class OA oracle
+    class RS,RF feed
+    class X fail
+    class o1,o2,o3,o4,o5,o6,o7 flow
+```
+
+Key entries: `get_price_or_fail` · `get_display_price` · `set_price` · `set_price_sources`
+
+### 4. Liquidation Engine
+
+Watches position health. When a position drops below a health factor of 1.0, a liquidator can repay debt and take collateral plus an 8% bonus.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "fontFamily": "Inter, ui-sans-serif, system-ui", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
+flowchart LR
+    Liquidator([Liquidator]) l1@-->|liquidate| Engine[Liquidation Engine]
+    Engine l2@-->|is position unhealthy?| Vault[Collateral Vault]
+    Vault l3@-->|health factor < 1.0| Engine
+    Engine l4@-->|repay borrower debt| Pool[Lending Pool]
+    Engine l5@-->|seize collateral, up to repay + 8% bonus| Vault
+    Vault l6@-->|collateral tokens| Liquidator
+
+    classDef liquidator fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
+    classDef engine fill:#DC2626,stroke:#FCA5A5,stroke-width:2px,color:#FFFFFF
+    classDef vault fill:#7C3AED,stroke:#C4B5FD,stroke-width:2px,color:#FFFFFF
+    classDef pool fill:#2563EB,stroke:#93C5FD,stroke-width:2px,color:#FFFFFF
+    classDef flow stroke-dasharray: 8\,5,stroke-dashoffset: 600,animation: dash 30s linear infinite
+
+    class Liquidator liquidator
+    class Engine engine
+    class Vault vault
+    class Pool pool
+    class l1,l2,l3,l4,l5,l6 flow
+```
+
+Key entries: `liquidate` · `is_liquidatable` · `calculate_partial_repayment`
+
+More detail: [docs/arch.md](docs/arch.md) · [docs/contract.md](docs/contract.md)
 
 ## 🌵 Caatinga workflow
 
@@ -245,17 +348,21 @@ Optional services: configure `DATABASE_URL` and run `npm run db:migrate` for per
 
 The migrated workspace passed **415 native tests** and **12 compiled-WASM settlement tests** during migration validation:
 
-| Crate | Native tests passed |
-| --- | ---: |
-| `collateral-vault` | 174 |
-| `lending-pool` | 72 |
-| `liquidation-engine` | 61 |
-| `oracle-adapter` | 80 |
-| `deployment-factory` | 1 |
-| `shared` | 27 |
-| **Workspace total** | **415** |
+| Crate | Native tests | Regions | Functions | Lines |
+| --- | ---: | ---: | ---: | ---: |
+| `collateral-vault` | 174 | 93.82% | 91.06% | 94.13% |
+| `lending-pool` | 72 | 93.93% | 96.47% | 95.53% |
+| `liquidation-engine` | 61 | 91.55% | 86.84% | 93.03% |
+| `oracle-adapter` | 80 | 94.16% | 90.24% | 96.10% |
+| `deployment-factory` | 1 | 100.00% | 100.00% | 100.00% |
+| `shared` | 27 | 93.88% | 80.00% | 95.51% |
+| **Workspace total** | **415** | **93.67%** | **90.99%** | **94.89%** |
 
-The 12 settlement cases are also run separately against WASMs; they are not additional native test cases. Formatting, Clippy, all five WASM builds, and the frontend build passed. Line coverage has not been remeasured for this migration. To generate a report with `cargo-llvm-cov` installed:
+The 12 settlement cases are also run separately against WASMs; they are not additional native test cases. Formatting, Clippy, all five WASM builds, and the frontend build passed.
+
+Coverage percentages are from `cargo llvm-cov --workspace --all-features`.
+
+To generate a report with `cargo-llvm-cov` installed:
 
 ```bash
 npm run contracts:test:fixture
@@ -295,7 +402,7 @@ The original local `Alien-Protocol/` folder remains a Git-ignored migration back
 
 ## 🤝 Contributing
 
-Contributions of all sizes are welcome. Run the quality checks above before opening a pull request, and describe the contract behavior changed and tests performed.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, quality checks, and guidelines by area.
 
 A good first step is to browse the [open issues](https://github.com/Alien-Protocol/Alien_Protocol/issues). For larger features or protocol changes, open an issue before implementation so the approach can be discussed with the maintainers.
 
@@ -307,7 +414,7 @@ exposes it. Follow the private reporting instructions in our
 
 ## 📄 License
 
-Alien Protocol is open-source software licensed under the [MIT License](LICENSE).
+Alien Protocol is open-source software licensed under the [Apache License, Version 2.0](LICENSE).
 
 ---
 

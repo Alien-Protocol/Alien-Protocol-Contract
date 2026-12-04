@@ -1,6 +1,24 @@
-# Admin action coverage
+# Frontend
 
-Audited against the app’s `lib/stellar/server/specifications.json` (104 public functions) and the local sibling `Alien-Protocol/contracts` Rust source. This is a source/binding audit, not a verification that deployed WASM matches the local source. The on-chain simulation and wallet authorization remain authoritative.
+Install dependencies with `npm ci`. Run `npm run caatinga:sync-env` to export recorded deployment IDs into `.env`, then `npm run dev`. Open http://localhost:3000 or http://localhost:3000/app. Contract addresses come only from environment variables; `.env.local` can override `.env`.
+
+Use `NEXT_PUBLIC_DATA_SOURCE=mock npm run dev` for a visual demo without transactions. For production, run `npm run build` then `npm run start`.
+
+## Regenerate bindings
+
+Run `npm run caatinga:generate` for recorded deployments, or `npm run contracts:generate` for local WASMs. Generated files belong in `src/contracts/generated/`; do not edit them manually. Local generation removes deployment provenance markers. Compatible ABI changes require no UI edits; changed methods, arguments, or semantics may require updates to the server adapter.
+
+After generation, run `npm run typecheck`, `npm run test:frontend` (requires Bun), and `npm run build`. Restart the development server. Keep environment addresses aligned with the deployment used for generation.
+
+## Optional services and oracle checks
+
+Set `DATABASE_URL` and run `npm run db:migrate` for persistent history. Set `GOOGLE_SCRIPT_URL` and `RESEND_API_KEY` for waitlist subscriptions. See `.env.example` for settings.
+
+Run `npm run oracle:check` against the running app to inspect providers and fresh price availability. Historical display prices cannot authorize borrowing. See [oracle configuration](oracle-sources.md).
+
+## Admin action coverage
+
+The panel uses generated bindings in `src/contracts/generated/` through the server adapter in `src/lib/stellar/server/protocol.ts`. On-chain simulation and wallet authorization remain authoritative.
 
 The management panel exposes 33 actions across four initialized contracts:
 
@@ -23,7 +41,7 @@ All other public functions were classified as follows:
 
 There is no post-initialization interest-rate setter or borrow-token setter in the current pool binding; the UI does not invent them.
 
-## Complex input controls
+### Complex input controls
 
 - Asset config: separate numeric fields with basis-point and decimal help.
 - Price sources: ordered repeatable rows and nested provider/feed dropdowns. MultiFeed takes a name and decimals; Stellar takes an address; Other takes a symbol.
