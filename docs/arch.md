@@ -21,7 +21,7 @@ flowchart TD
     E -->|seize collateral| V
     E -->|repay debt| P
     P -->|check health| V
-    F -->|deploy + init| V & P & O & E
+    F -->|"deploy + init"| V & P & O & E
 
     classDef user    fill:#0891B2,stroke:#67E8F9,color:#fff
     classDef vault   fill:#7C3AED,stroke:#C4B5FD,color:#fff
@@ -103,7 +103,7 @@ flowchart LR
     A[Caller] -->|get_price_or_fail| OA[Oracle Adapter]
     OA --> RS[RedStone Feed]
     OA --> RF[Reflector Feed]
-    RS & RF -->|raw price + timestamp| OA
+    RS & RF -->|"raw price + timestamp"| OA
     OA -->|scaled price| A
     OA -->|fail-closed on stale| ERR[Error]
 ```
@@ -149,8 +149,8 @@ Deploys and initializes all four protocol contracts atomically in one transactio
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
 flowchart LR
-    Admin -->|deploy + config| Factory
-    Factory -->|upload + init| Vault & Pool & Oracle & Engine
+    Admin -->|"deploy + config"| Factory
+    Factory -->|"upload + init"| Vault & Pool & Oracle & Engine
 ```
 
 **Key entry point:** `deploy(admin, salt, wasm_hash, config)`

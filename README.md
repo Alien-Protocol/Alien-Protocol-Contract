@@ -36,7 +36,7 @@
   <a href="#-about">About</a> •
   <a href="#-architecture">Architecture</a> •
   <a href="#-how-each-contract-works">Contracts</a> •
-  <a href="docs/contract.md">Contract walkthrough</a> •
+  <a href="docs/contracts/">Contract deep-dives</a> •
   <a href="#-getting-started">Getting started</a> •
   <a href="#test-coverage">Test coverage</a> •
   <a href="#-contributing">Contributing</a> •
@@ -58,7 +58,7 @@ The protocol separates collateral custody, liquidity, pricing, and liquidation i
 - **Built on Stellar** — fast settlement and Soroban-native smart contracts.
 - **Modular by design** — isolated contracts for collateral, liquidity, prices, and liquidations.
 - **Transparent risk controls** — on-chain positions, price freshness checks, pause controls, and liquidation paths.
-- **Open source** — public development with community issues and pull requests welcome.
+
 
 ## 🛸 Architecture
 
@@ -112,7 +112,7 @@ Holds collateral tokens and enforces risk rules. Withdrawals pass a health check
 %%{init: {"theme": "base", "themeVariables": {"background": "#0B1020", "fontFamily": "Inter, ui-sans-serif, system-ui", "lineColor": "#A78BFA", "textColor": "#F8FAFC"}}}%%
 flowchart LR
     User([User]) v1@-->|deposit| Vault[Collateral Vault]
-    Vault v2@-->|withdraw: fresh price needed| Oracle[Oracle Adapter]
+    Vault v2@-->|"withdraw: fresh price needed"| Oracle[Oracle Adapter]
     Oracle v3@-->|price| Vault
     Vault v4@-->|tokens out, only if position stays healthy| User
 
@@ -128,6 +128,8 @@ flowchart LR
 ```
 
 Key entries: `deposit` · `withdraw` · `get_position` · `seize_batch`
+
+📄 **More details: [Collateral Vault deep-dive](docs/contracts/collateral-vault.md)**
 
 ### 2. Lending Pool
 
@@ -157,6 +159,8 @@ flowchart LR
 
 Key entries: `supply` · `withdraw_liquidity` · `borrow` · `repay` · `get_user_debt`
 
+📄 **More details: [Lending Pool deep-dive](docs/contracts/lending-pool.md)**
+
 ### 3. Oracle Adapter
 
 Fetches a fresh price per asset from RedStone or Reflector, with fallback ordering. Reads fail closed on staleness.
@@ -167,10 +171,10 @@ flowchart LR
     Caller([Caller]) o1@-->|get_price_or_fail| OA[Oracle Adapter]
     OA o2@-->|1st| RS[RedStone]
     OA o3@-->|2nd fallback| RF[Reflector]
-    RS o4@-->|price + timestamp| OA
-    RF o5@-->|price + timestamp| OA
+    RS o4@-->|"price + timestamp"| OA
+    RF o5@-->|"price + timestamp"| OA
     OA o6@-->|scaled price| Caller
-    OA o7@-->|stale / missing: error| X[Fail closed]
+    OA o7@-->|"stale / missing: error"| X[Fail closed]
 
     classDef caller fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
     classDef oracle fill:#D97706,stroke:#FDE68A,stroke-width:2px,color:#FFFFFF
@@ -187,6 +191,8 @@ flowchart LR
 
 Key entries: `get_price_or_fail` · `get_display_price` · `set_price` · `set_price_sources`
 
+📄 **More details: [Oracle Adapter deep-dive](docs/contracts/oracle-adapter.md)**
+
 ### 4. Liquidation Engine
 
 Watches position health. When a position drops below a health factor of 1.0, a liquidator can repay debt and take collateral plus an 8% bonus.
@@ -196,9 +202,9 @@ Watches position health. When a position drops below a health factor of 1.0, a l
 flowchart LR
     Liquidator([Liquidator]) l1@-->|liquidate| Engine[Liquidation Engine]
     Engine l2@-->|is position unhealthy?| Vault[Collateral Vault]
-    Vault l3@-->|health factor < 1.0| Engine
+    Vault l3@-->|"health factor < 1.0"| Engine
     Engine l4@-->|repay borrower debt| Pool[Lending Pool]
-    Engine l5@-->|seize collateral, up to repay + 8% bonus| Vault
+    Engine l5@-->|"seize collateral, up to repay + 8% bonus"| Vault
     Vault l6@-->|collateral tokens| Liquidator
 
     classDef liquidator fill:#0891B2,stroke:#67E8F9,stroke-width:2px,color:#FFFFFF
@@ -216,7 +222,9 @@ flowchart LR
 
 Key entries: `liquidate` · `is_liquidatable` · `calculate_partial_repayment`
 
-More detail: [docs/arch.md](docs/arch.md) · [docs/contract.md](docs/contract.md)
+📄 **More details: [Liquidation Engine deep-dive](docs/contracts/liquidation-engine.md)**
+
+All deep-dives: [docs/contracts/](docs/contracts/) · [docs/arch.md](docs/arch.md)
 
 ## 🌵 Caatinga workflow
 
@@ -384,7 +392,7 @@ Alien_Protocol/
 │   └── shared/               # Shared protocol library
 ├── docs/
 │   ├── arch.md               # Architecture and operations
-│   ├── contract.md           # Contract walkthrough
+│   ├── contracts/            # Per-contract deep-dives
 │   ├── migration.md          # Migration and initialization notes
 │   └── oracle-sources.md     # Feed configuration and freshness
 ├── fuzz/                     # Standalone fuzz workspace
