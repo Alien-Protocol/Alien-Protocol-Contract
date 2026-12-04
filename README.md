@@ -242,25 +242,36 @@ npm run contracts:status
 | --- | --- |
 | Contract paths, WASM outputs, networks, and constructor arguments | [Caatinga configuration](caatinga.config.ts) |
 | Recorded contract IDs, WASM hashes, and deployment history | [Generated artifacts](caatinga.artifacts.json) |
-| Migration boundaries and initialization requirements | [Migration guide](docs/migration.md) || Authorization boundary for collateral seizure | [Vault authorization tests](contracts/collateral-vault/src/tests/test_liquidation.rs) |
+| Migration boundaries and initialization requirements | [Migration guide](docs/migration.md) |
+| Authorization boundary for collateral seizure | [Vault authorization tests](contracts/collateral-vault/src/tests/test_liquidation.rs) |
 
 The application deployment is recorded in the root artifacts. See the [clean deployment guide](docs/deployment.md), [friction log](docs/friction-log.md), and [submission checklist](docs/submission.md) for wiring, verification, and separate fresh-deployment evidence.
 
-## ✨ Current capabilities
+## ✅ Challenge requirements and how this repo meets them
 
-- Soroban-native Rust workspace with optimized WASM release settings.
-- Collateral asset allowlisting and per-user position tracking.
-- Deposit, withdrawal, valuation, and collateral-seizure flows.
-- Liquidity supply, borrowing, repayment, and debt accrual in the lending pool.
-- Position health checks, `liquidate`/`is_liquidatable`, and a partial liquidation solver in the liquidation engine.
-- Real cross-contract composition across the vault, lending pool, oracle adapter, liquidation engine, and token contracts.
-- Administrative pause and role-transfer controls.
-- Oracle price publication with staleness validation and fail-closed reads.
-- RedStone pull- and push-model integrations with per-asset RedStone → Reflector fallback.
-- SEP-0040-compatible Reflector and RedStone feed clients.
-- Per-asset decimal normalization, timestamp validation, and provider response validation.
-- Adversarial oracle tests covering stale/future data, malformed responses, fallback ordering, authorization, and invalid configurations.
-- Native contract tests and automated formatting, linting, build, and test checks.
+Built for the **Multi-Contract & Composable DeFi Challenge**. Every rule and deliverable, and where to verify it.
+
+### Rules
+
+| Requirement | How it is met | Verify |
+| --- | --- | --- |
+| ≥3 Soroban contracts with real cross-contract calls | Five contracts compose: pool→vault health checks, engine→pool repayment, engine→vault seizure, vault→oracle price reads, all through real `try_` clients | [Engine integration tests](contracts/liquidation-engine/src/tests/test_engine_integration.rs) |
+| Deployment order and wiring in the Caatinga configuration | `caatinga.config.ts` registers all five contracts with explicit order, WASM outputs, networks, and constructor arguments | [caatinga.config.ts](caatinga.config.ts) |
+| Multi-contract deployment and `ctg wire` | `ctg deploy --no-wire` then `ctg wire` resolves dependencies and initializes the protocol without copying contract IDs | [Deployment guide](docs/deployment.md) |
+| Tests covering cross-contract authorization | Unauthorized engine rejection, liquidator auth required, feeder authorization, admin transfer, pause enforcement across contracts | [Vault liquidation tests](contracts/collateral-vault/src/tests/test_liquidation.rs) · [Pool integration](contracts/collateral-vault/src/tests/test_pool_integration.rs) |
+| Composability risks documented (dependency upgrades, reentrancy) | Dedicated section on trust boundaries, dependency rotation, upgrade sets, and Soroban rollback semantics | [arch.md — Composability and upgrade risks](docs/arch.md) |
+
+### Deliverables
+
+| Deliverable | Where |
+| --- | --- |
+| Public GitHub repository | This repository |
+| Architecture diagram | [Architecture](#-architecture) · per-contract diagrams in [docs/contracts/](docs/contracts/) |
+| Caatinga configuration and generated artifacts | [caatinga.config.ts](caatinga.config.ts) · [caatinga.artifacts.json](caatinga.artifacts.json) |
+| Reproducible clean deployment procedure | [Deployment guide](docs/deployment.md) · [Reproduce the deployment](#reproduce-the-deployment) below |
+| Testnet demonstration with consistent `ctg status` | `npm run contracts:status` · five contracts deployed on Testnet |
+| Demo video (≤3 min) | [https://youtu.be/PHatrAXizTw](https://youtu.be/PHatrAXizTw) |
+| Caatinga friction log | [Friction log](docs/friction-log.md) |
 
 ## 🚀 Getting started
 
@@ -306,6 +317,35 @@ npm run contracts:status
 ```
 
 Run this sequence only for fresh instances. Wiring initializes the protocol once and resolves IDs automatically; feeds and collateral settings are separate. For a clean clone or an existing deployment, follow the [deployment guide](docs/deployment.md).
+
+### Reproduce the deployment
+
+Everything a reviewer needs to reproduce the Testnet state end to end:
+
+```bash
+# 1. Install and verify the toolchain
+npm ci && npm run doctor
+
+# 2. Build all five WASMs
+npm run contracts:build
+
+# 3. Run the full test suite (415 native + 12 WASM settlement tests)
+npm test
+npm run contracts:test:wasm
+
+# 4. Deploy to Testnet (fresh instance)
+export STELLAR_RPC_URL=https://soroban-testnet.stellar.org
+export STELLAR_NETWORK_PASSPHRASE='Test SDF Network ; September 2015'
+npx ctg deploy --network testnet --source admin --no-wire --no-generate
+npx ctg wire --network testnet --source admin
+npx ctg smoke --network testnet --source admin
+
+# 5. Regenerate bindings and confirm status
+npm run caatinga:generate
+npm run contracts:status
+```
+
+Expected result: `ctg status` reports all five contracts deployed on Testnet with IDs matching [caatinga.artifacts.json](caatinga.artifacts.json). The recorded deployment used for the demo is already live — step 4 is only for a fresh instance.
 
 ### 4. Run the frontend
 
