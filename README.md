@@ -40,7 +40,8 @@
   <a href="#-getting-started">Getting started</a> •
   <a href="#test-coverage">Test coverage</a> •
   <a href="#-contributing">Contributing</a> •
-  <a href="#-license">License</a>
+  <a href="#-license">License</a> •
+  <a href="https://youtu.be/PHatrAXizTw">🎬 Demo video</a>
 </p>
 
 > [!WARNING]
@@ -241,8 +242,7 @@ npm run contracts:status
 | --- | --- |
 | Contract paths, WASM outputs, networks, and constructor arguments | [Caatinga configuration](caatinga.config.ts) |
 | Recorded contract IDs, WASM hashes, and deployment history | [Generated artifacts](caatinga.artifacts.json) |
-| Migration boundaries and initialization requirements | [Migration guide](docs/migration.md) |
-| Authorization boundary for collateral seizure | [Vault authorization tests](contracts/collateral-vault/src/tests/test_liquidation.rs) |
+| Migration boundaries and initialization requirements | [Migration guide](docs/migration.md) || Authorization boundary for collateral seizure | [Vault authorization tests](contracts/collateral-vault/src/tests/test_liquidation.rs) |
 
 The application deployment is recorded in the root artifacts. See the [clean deployment guide](docs/deployment.md), [friction log](docs/friction-log.md), and [submission checklist](docs/submission.md) for wiring, verification, and separate fresh-deployment evidence.
 
