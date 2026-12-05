@@ -46,8 +46,9 @@ function run(command, args, directory = cwd) {
 const caatinga = (...args) => run(process.execPath, [ctg, ...args]);
 console.log(`Isolated rehearsal directory: ${cwd}`);
 copyFileSync(join(root, "caatinga.config.ts"), join(cwd, "caatinga.config.ts"));
-for (const name of ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml"])
-  copyFileSync(join(root, name), join(cwd, name));
+copyFileSync(join(root, "rust-toolchain.toml"), join(cwd, "rust-toolchain.toml"));
+mkdirSync(join(cwd, ".cargo"), { recursive: true });
+copyFileSync(join(root, ".cargo/config.toml"), join(cwd, ".cargo/config.toml"));
 for (const name of ["contracts", "target", "node_modules"])
   symlinkSync(join(root, name), join(cwd, name), "dir");
 writeFileSync(join(cwd, "package.json"), readFileSync(join(root, "package.json")));

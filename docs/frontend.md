@@ -1,6 +1,6 @@
 # Frontend
 
-Install dependencies with `npm ci`. Run `npm run caatinga:sync-env` to export recorded deployment IDs into `.env`, then `npm run dev`. Open http://localhost:3000 or http://localhost:3000/app. Contract addresses come only from environment variables; `.env.local` can override `.env`.
+Install dependencies with `npm ci`. Run `npm run caatinga:sync-env` to export recorded deployment IDs into `.env`, then `npm run dev`. Open http://localhost:3000 or http://localhost:3000/app. The server adapter prefers contract IDs from environment variables (`.env.local` overrides `.env`) and falls back to the configured network in the root `caatinga.artifacts.json`.
 
 Use `NEXT_PUBLIC_DATA_SOURCE=mock npm run dev` for a visual demo without transactions. For production, run `npm run build` then `npm run start`.
 

@@ -43,7 +43,7 @@ Wiring is **one-time initialization**, not an idempotent migration. Do not run i
 
 Deployment order is oracle → vault → pool → engine, with the independent factory also deployed. After all IDs exist, hooks resolve `${contracts.<name>.contractId}` and `${source.address}`. This keeps vault/pool references cyclic at runtime without making the deployment graph cyclic. Fifteen smoke assertions check the admin, all protocol references, borrowing token, interest rate, and freshness threshold.
 
-`ctg sync-env` writes contract IDs to `.env`. The Next.js app reads only environment variables; it never falls back to artifacts at runtime. Keep any older `.env.local` overrides aligned or remove those overrides, then restart/rebuild the app.
+`ctg sync-env` writes contract IDs to `.env`. The Next.js server adapter prefers an ID environment variable when set, then falls back to that network's entry in the root `caatinga.artifacts.json`. Keep any older `.env.local` overrides aligned or remove them, then restart/rebuild the app.
 
 ## Automated isolated rehearsal
 

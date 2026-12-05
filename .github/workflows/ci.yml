@@ -33,7 +33,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          key: cargo-${{ runner.os }}-${{ hashFiles('contracts/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
 
       - name: Formatting
@@ -43,10 +43,10 @@ jobs:
         run: npm run contracts:lint
 
       - name: Build the collateral-vault WASM fixture
-        run: cargo build --locked -p collateral-vault --target wasm32v1-none --release
+        run: cargo build --manifest-path contracts/Cargo.toml --locked -p collateral-vault --target wasm32v1-none --release
 
       - name: Native tests
-        run: cargo test --locked --workspace --all-features
+        run: cargo test --manifest-path contracts/Cargo.toml --locked --workspace --all-features
 
   frontend:
     name: Frontend (typecheck, build)

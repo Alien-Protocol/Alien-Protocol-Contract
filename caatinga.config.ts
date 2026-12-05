@@ -18,7 +18,7 @@ const protocolContracts = [
 export default defineConfig({
   project: "Alien_Protocol",
   defaultNetwork: "testnet",
-  buildRoot: ".",
+  buildRoot: "./contracts",
   contracts: {
     "deployment-factory": {
       path: "./contracts/deployment-factory",

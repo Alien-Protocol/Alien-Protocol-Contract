@@ -6,21 +6,33 @@ import { protocol } from "../src/lib/stellar/server/protocol";
 
 const id = StrKey.encodeContract(Buffer.alloc(32, 7));
 
-test("contract addresses come only from environment settings", () => {
-  const resolved = resolveDeployment({ LENDING_POOL_ID: id });
+test("contract IDs resolve from the selected Caatinga artifacts", () => {
+  const overrideId = StrKey.encodeContract(Buffer.alloc(32, 9));
+  const artifacts = {
+    networks: {
+      testnet: { contracts: { "lending-pool": { contractId: id } } },
+      mainnet: {
+        contracts: { "lending-pool": { contractId: StrKey.encodeContract(Buffer.alloc(32, 8)) } },
+      },
+    },
+  };
+  const resolved = resolveDeployment({}, artifacts);
   assert.equal(resolved.contracts["lending-pool"], id);
-  assert.deepEqual(resolveDeployment({}).contracts, {});
-  for (const value of [undefined, "", "   "]) {
-    assert.equal(
-      resolveDeployment({ LENDING_POOL_ID: value }).contracts["lending-pool"],
-      undefined,
-    );
-  }
-  assert.equal(resolveDeployment({ LENDING_POOL_ID: ` ${id} ` }).contracts["lending-pool"], id);
+  assert.equal(
+    resolveDeployment({ LENDING_POOL_ID: overrideId }, artifacts).contracts["lending-pool"],
+    overrideId,
+  );
+  assert.equal(
+    resolveDeployment({ LENDING_POOL_ID: "  " }, artifacts).contracts["lending-pool"],
+    id,
+  );
+  assert.deepEqual(resolveDeployment({}, { networks: {} }).contracts, {});
   assert.equal(resolved.networkPassphrase, Networks.TESTNET);
   assert.equal(
-    resolveDeployment({ NEXT_PUBLIC_CAATINGA_NETWORK: "mainnet" }).contracts["lending-pool"],
-    undefined,
+    resolveDeployment({ NEXT_PUBLIC_CAATINGA_NETWORK: "mainnet" }, artifacts).contracts[
+      "lending-pool"
+    ],
+    artifacts.networks.mainnet.contracts["lending-pool"].contractId,
   );
   assert.equal(
     resolveDeployment({ NEXT_PUBLIC_CAATINGA_NETWORK: "mainnet" }).networkPassphrase,

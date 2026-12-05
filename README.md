@@ -27,7 +27,7 @@
   <img alt="Rust 2021" src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust&logoColor=white" />
   <img alt="Soroban SDK 23" src="https://img.shields.io/badge/Soroban%20SDK-23-7C3AED?style=flat-square&logo=stellar&logoColor=white" />
   <a href="caatinga.config.ts"><img alt="Caatinga 3.14.1" src="https://img.shields.io/badge/Caatinga-3.14.1-28734F?style=flat-square" /></a>
-  <a href="https://stellar.expert/explorer/testnet/contract/CC4JKWPOQSNMYPQMUS5YERHLMQNFNAYLR6GMYHQVD5KEOJ3WOPXJGBT5"><img alt="Network: Stellar Testnet" src="https://img.shields.io/badge/network-Stellar%20Testnet-blue" /></a>
+  <img alt="Network: Stellar Testnet" src="https://img.shields.io/badge/network-Stellar%20Testnet-blue" />
   <a href="https://github.com/Alien-Protocol/Alien_Protocol/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
   <img alt="Contributions welcome" src="https://img.shields.io/badge/Contributions-Welcome-22C55E?style=flat-square" />
 </p>
@@ -93,13 +93,13 @@ flowchart LR
 
 The workspace contains five deployable contracts and one shared library. All are included in the local test suite.
 
-| Component | Responsibility | Status | Contract address |
+| Component | Responsibility | Status | Deployment record |
 | --- | --- | :---: | :---:
-| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Deployed | [CC4JKW…XJGBT5](https://stellar.expert/explorer/testnet/contract/CC4JKWPOQSNMYPQMUS5YERHLMQNFNAYLR6GMYHQVD5KEOJ3WOPXJGBT5) |
-| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Deployed | [CBTU75…CCYWMS](https://stellar.expert/explorer/testnet/contract/CBTU75D5CP5QMUNEFNWMELOSK5XEFAG7JQT3OUTUTCBQCDIPJPCCYWMS) |
-| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Deployed | [CAIGCO…M4R35](https://stellar.expert/explorer/testnet/contract/CAIGCOPKADGVBJISTVQRXSTKY74LLUIFPID5CHDHOT4QHUCL3NWM4R35) |
-| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Deployed | [CAROBY…USAZG](https://stellar.expert/explorer/testnet/contract/CAROBYX72CRA2SYRKEL6TQANOJ5VYGJTWK7C6PESCEKVY3M5NLTUSAZG) |
-| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Deployed | [CBIZ…RINHU](https://stellar.expert/explorer/testnet/contract/CBIZZJCCZKYIZX5IDGYNTETVKWYSKRO4JFLGCLPSO2EZVNQHZFFRINHU) |
+| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
+| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
+| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
+| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
+| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
 
 ## 🧩 How each contract works
 
@@ -229,7 +229,7 @@ All deep-dives: [docs/contracts/](docs/contracts/) · [docs/arch.md](docs/arch.m
 
 ## 🌵 Caatinga workflow
 
-This repository runs Caatinga from the project root. [caatinga.config.ts](caatinga.config.ts) registers all five deployable contracts and builds the Rust workspace once. The `shared` crate is a library, not a separate deployment.
+This repository runs Caatinga from the project root, with the Rust workspace rooted in `contracts/`. [caatinga.config.ts](caatinga.config.ts) registers all five deployable contracts and builds the workspace once. The `shared` crate is a library, not a separate deployment.
 
 ```bash
 npm ci
@@ -349,13 +349,13 @@ Expected result: `ctg status` reports all five contracts deployed on Testnet wit
 
 ### 4. Run the frontend
 
-Export the recorded deployment addresses with `npm run caatinga:sync-env`, review `.env.example` for optional settings, then run:
+Export the recorded deployment addresses with `npm run caatinga:sync-env`; the app prefers IDs in `.env` and falls back to the selected network in [caatinga.artifacts.json](caatinga.artifacts.json). Review `.env.example` for optional settings, then run:
 
 ```bash
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the [dashboard](http://localhost:3000/app). The frontend reads contract addresses only from environment settings, with no JSON fallback.
+Open [localhost:3000](http://localhost:3000) or the [dashboard](http://localhost:3000/app). Contract IDs come from environment settings when present, with Caatinga artifacts as the fallback.
 
 For demo data without transactions: `NEXT_PUBLIC_DATA_SOURCE=mock npm run dev`.
 
@@ -408,13 +408,13 @@ The migrated workspace passed **415 native tests** and **12 compiled-WASM settle
 
 The 12 settlement cases are also run separately against WASMs; they are not additional native test cases. Formatting, Clippy, all five WASM builds, and the frontend build passed.
 
-Coverage percentages are from `cargo llvm-cov --workspace --all-features`.
+Coverage percentages are from `cargo llvm-cov --manifest-path contracts/Cargo.toml --workspace --all-features`.
 
 To generate a report with `cargo-llvm-cov` installed:
 
 ```bash
 npm run contracts:test:fixture
-cargo llvm-cov --workspace --all-features --summary-only
+cargo llvm-cov --manifest-path contracts/Cargo.toml --workspace --all-features --summary-only
 ```
 
 The [fuzz targets](fuzz/fuzz_targets) are preserved in a separate workspace for use with cargo-fuzz and nightly Rust; they were not exercised by migration validation.
@@ -424,6 +424,8 @@ The [fuzz targets](fuzz/fuzz_targets) are preserved in a separate workspace for 
 ```text
 Alien_Protocol/
 ├── contracts/
+│   ├── Cargo.toml             # Protocol Rust workspace
+│   ├── Cargo.lock             # Preserved protocol dependencies
 │   ├── deployment-factory/   # Atomic deployment helper
 │   ├── collateral-vault/     # Collateral custody and positions
 │   ├── lending-pool/         # Borrowing and liquidity
@@ -439,8 +441,6 @@ Alien_Protocol/
 ├── src/                      # Next.js WebApp, API adapters, generated clients
 ├── caatinga.config.ts         # Build, deployment, and bindings configuration
 ├── caatinga.artifacts.json    # Caatinga deployment records
-├── Cargo.toml                # Protocol Rust workspace
-├── Cargo.lock                # Preserved protocol dependencies
 ├── rust-toolchain.toml       # Pinned Rust toolchain
 ├── package.json              # Caatinga, frontend, and test commands
 └── README.md

@@ -19,9 +19,9 @@ export function protocol(env: NodeJS.ProcessEnv, server?: rpc.Server) {
   const connection =
     server ?? new rpc.Server(rpcUrl, { allowHttp: new URL(rpcUrl).protocol === "http:" });
   const contracts = Object.entries(protocolBindings).map(([name, binding]) => {
-    const variable = name.toUpperCase().replaceAll("-", "_") + "_ID";
     const contractId = deployment.contracts[name];
-    if (contractId && !StrKey.isValidContract(contractId)) throw new Error("Invalid " + variable);
+    if (contractId && !StrKey.isValidContract(contractId))
+      throw new Error("Invalid " + name + " contract ID in Caatinga artifacts");
     // Metadata inspection does not contact RPC. Invocations require a configured ID.
     const options = {
       contractId: contractId || StrKey.encodeContract(Buffer.alloc(32)),
@@ -48,7 +48,8 @@ export function protocol(env: NodeJS.ProcessEnv, server?: rpc.Server) {
           }
           if (!read && (typeof source !== "string" || !StrKey.isValidEd25519PublicKey(source)))
             invalid("source must be the signing wallet's G-address");
-          if (!contractId) throw new ApiError(503, "Configure " + variable + " for this contract");
+          if (!contractId)
+            throw new ApiError(503, "No " + name + " deployment found for " + deployment.network);
           const client = new binding.Client({
             ...options,
             publicKey: read ? undefined : (source as string),

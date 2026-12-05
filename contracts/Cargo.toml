@@ -1,15 +1,15 @@
 [workspace]
 resolver = "2"
 members = [
-  "contracts/collateral-vault",
-  "contracts/deployment-factory",
-  "contracts/lending-pool",
-  "contracts/liquidation-engine",
-  "contracts/oracle-adapter",
-  "contracts/shared",
+  "collateral-vault",
+  "deployment-factory",
+  "lending-pool",
+  "liquidation-engine",
+  "oracle-adapter",
+  "shared",
 ]
 
-exclude = ["Alien-Protocol", "contracts/alien_protocol", "fuzz"]
+exclude = ["alien_protocol"]
 
 [workspace.package]
 version = "0.1.0"

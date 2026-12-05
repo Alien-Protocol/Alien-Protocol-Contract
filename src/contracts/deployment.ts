@@ -1,20 +1,37 @@
 import { Networks } from "@stellar/stellar-sdk";
+import caatingaArtifacts from "../../caatinga.artifacts.json";
 
-export function resolveDeployment(env: NodeJS.ProcessEnv) {
+type DeploymentArtifacts = {
+  networks?: Record<
+    string,
+    {
+      contracts?: Record<string, { contractId?: string }>;
+    }
+  >;
+};
+
+const contractNames = [
+  "collateral-vault",
+  "lending-pool",
+  "oracle-adapter",
+  "liquidation-engine",
+  "deployment-factory",
+];
+
+export function resolveDeployment(
+  env: NodeJS.ProcessEnv,
+  artifacts: DeploymentArtifacts = caatingaArtifacts,
+) {
   const configured =
     env.NEXT_PUBLIC_CAATINGA_NETWORK || env.NEXT_PUBLIC_STELLAR_NETWORK || "testnet";
   const network = configured === "public" ? "mainnet" : configured;
   if (network !== "testnet" && network !== "mainnet")
     throw new Error("Unsupported Stellar network: " + network);
   const contracts: Record<string, string> = {};
-  for (const name of [
-    "collateral-vault",
-    "lending-pool",
-    "oracle-adapter",
-    "liquidation-engine",
-    "deployment-factory",
-  ]) {
-    const address = env[name.toUpperCase().replaceAll("-", "_") + "_ID"]?.trim();
+  for (const name of contractNames) {
+    const variable = name.toUpperCase().replaceAll("-", "_") + "_ID";
+    const address =
+      env[variable]?.trim() || artifacts.networks?.[network]?.contracts?.[name]?.contractId?.trim();
     if (address) contracts[name] = address;
   }
   const rpcUrl =
