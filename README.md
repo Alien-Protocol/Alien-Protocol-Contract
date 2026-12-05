@@ -93,13 +93,13 @@ flowchart LR
 
 The workspace contains five deployable contracts and one shared library. All are included in the local test suite.
 
-| Component | Responsibility | Status | Deployment record |
+| Component | Responsibility | Status | Contract address |
 | --- | --- | :---: | :---:
-| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
-| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
-| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
-| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
-| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Deployed | [Caatinga artifacts](caatinga.artifacts.json) |
+| [`collateral-vault`](contracts/collateral-vault) | Collateral deposits, withdrawals, asset support, position valuation, and seizure | 🟢 Deployed | [CC4JKW…XJGBT5](https://stellar.expert/explorer/testnet/contract/CC4JKWPOQSNMYPQMUS5YERHLMQNFNAYLR6GMYHQVD5KEOJ3WOPXJGBT5) |
+| [`oracle-adapter`](contracts/oracle-adapter) | Asset prices, freshness checks, authorized feeders, and RedStone push/pull models | 🟢 Deployed | [CBTU75…CCYWMS](https://stellar.expert/explorer/testnet/contract/CBTU75D5CP5QMUNEFNWMELOSK5XEFAG7JQT3OUTUTCBQCDIPJPCCYWMS) |
+| [`lending-pool`](contracts/lending-pool) | Liquidity, borrowing, repayment, and debt accounting | 🟢 Deployed | [CAIGCO…M4R35](https://stellar.expert/explorer/testnet/contract/CAIGCOPKADGVBJISTVQRXSTKY74LLUIFPID5CHDHOT4QHUCL3NWM4R35) |
+| [`liquidation-engine`](contracts/liquidation-engine) | Position health monitoring and liquidation execution | 🟢 Deployed | [CAROBY…USAZG](https://stellar.expert/explorer/testnet/contract/CAROBYX72CRA2SYRKEL6TQANOJ5VYGJTWK7C6PESCEKVY3M5NLTUSAZG) |
+| [`deployment-factory`](contracts/deployment-factory) | Atomic deployment and initialization helper | 🟢 Deployed | [CBIZ…RINHU](https://stellar.expert/explorer/testnet/contract/CBIZZJCCZKYIZX5IDGYNTETVKWYSKRO4JFLGCLPSO2EZVNQHZFFRINHU) |
 
 ## 🧩 How each contract works
 
